@@ -1,4 +1,5 @@
 import BrandRefreshForm from "@/components/BrandRefreshForm";
+import { SHOW_CONTACT_FORMS } from "@shared/siteSettings";
 import { BRAND_REFRESH_OFFER } from "@shared/brandRefresh";
 import { JERISTOTLE_LOGO_URL as logo } from "@shared/brandAssets";
 import { motion } from "framer-motion";
@@ -220,7 +221,7 @@ export default function BrandRefresh2027() {
                 We will determine fit and recommend the clearest next step.
               </p>
             </div>
-            <BrandRefreshForm />
+            {SHOW_CONTACT_FORMS && <BrandRefreshForm />}
           </div>
         </section>
       </main>

@@ -1,4 +1,5 @@
 import ProjectForm from "@/components/ProjectForm";
+import { SHOW_CONTACT_FORMS } from "@shared/siteSettings";
 import YouTubeThumbnail from "@/components/YouTubeThumbnail";
 import { JERISTOTLE_LOGO_URL as logo } from "@shared/brandAssets";
 import {
@@ -950,7 +951,7 @@ export default function Home() {
                 Corpus Christi · Coastal Bend · Beyond
               </div>
             </div>
-            <ProjectForm />
+            {SHOW_CONTACT_FORMS && <ProjectForm />}
           </div>
         </section>
       </main>
