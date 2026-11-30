@@ -245,6 +245,12 @@ export default function BrandRefresh2027() {
             Privacy Policy
           </a>
           <a
+            href="/terms"
+            className="w-fit text-xs font-bold uppercase tracking-[0.16em] text-white/65 hover:text-[#ffb627] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb627]"
+          >
+            Terms of Service
+          </a>
+          <a
             className="group flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffb627]"
             href="#apply"
           >

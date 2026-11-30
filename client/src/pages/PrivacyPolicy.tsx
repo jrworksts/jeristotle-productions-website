@@ -293,6 +293,9 @@ export default function PrivacyPolicy() {
             >
               Privacy Policy
             </a>
+            <a href="/terms" className="hover:text-[#ffb627]">
+              Terms of Service
+            </a>
           </nav>
         </div>
       </footer>

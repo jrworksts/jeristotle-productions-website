@@ -11,6 +11,7 @@ import Start from "./pages/Start";
 
 const ChamberGrowth = lazy(() => import("./pages/ChamberGrowth"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const CreditUnionUnsubscribe = lazy(
   () => import("./pages/CreditUnionUnsubscribe")
 );
@@ -29,6 +30,8 @@ function Router() {
         <Route path={"/2027-brand-refresh"} component={BrandRefresh2027} />
         <Route path={"/start"} component={Start} />
         <Route path={"/privacy-policy"} component={PrivacyPolicy} />
+        <Route path={"/terms"} component={TermsOfService} />
+        <Route path={"/terms-of-service"} component={TermsOfService} />
         <Route path={"/chamber-growth"} component={ChamberGrowth} />
         <Route
           path={"/credit-union-unsubscribe/:token"}

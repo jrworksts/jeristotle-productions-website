@@ -983,12 +983,20 @@ export default function Home() {
           </div>
           <div className="flex flex-col gap-4 pt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Jeristotle Productions</p>
-            <a
-              className="w-fit text-white/65 transition-colors hover:text-[#ffb627] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb627]"
-              href="/privacy-policy"
-            >
-              Privacy Policy
-            </a>
+            <div className="flex flex-wrap gap-6">
+              <a
+                className="w-fit text-white/65 transition-colors hover:text-[#ffb627] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb627]"
+                href="/privacy-policy"
+              >
+                Privacy Policy
+              </a>
+              <a
+                className="w-fit text-white/65 transition-colors hover:text-[#ffb627] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb627]"
+                href="/terms"
+              >
+                Terms of Service
+              </a>
+            </div>
             <p>Corpus Christi, Texas · jeristotleproductions.com</p>
           </div>
         </div>
