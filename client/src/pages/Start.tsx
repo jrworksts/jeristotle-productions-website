@@ -2,7 +2,7 @@ import { trpc } from "@/lib/trpc";
 import { JERISTOTLE_LOGO_URL as logo } from "@shared/brandAssets";
 import { continueToConsultationCalendar } from "@shared/consultation";
 import {
-  FUNNEL_BUDGETS,
+  FUNNEL_REVENUES,
   FUNNEL_TIMELINES,
   buildFunnelInquiry,
   emptyFunnelAnswers,
@@ -76,7 +76,7 @@ export default function Start() {
   const next = () => setStep(current => Math.min(current + 1, STEPS - 1));
   const back = () => setStep(current => Math.max(current - 1, 0));
 
-  const choose = (field: "timeline" | "budget", value: string) => {
+  const choose = (field: "timeline" | "revenue", value: string) => {
     update(field, value);
     window.setTimeout(next, 180);
   };
@@ -94,7 +94,7 @@ export default function Start() {
     answers.firstName.trim().length >= 1 && answers.lastName.trim().length >= 1,
     answers.businessName.trim().length >= 2 && answers.businessType.trim().length >= 2,
     Boolean(answers.timeline),
-    Boolean(answers.budget),
+    Boolean(answers.revenue),
     /\S+@\S+\.\S+/.test(answers.email) && answers.phone.replace(/\D/g, "").length >= 10,
   ][step];
 
@@ -226,14 +226,14 @@ export default function Start() {
 
               {step === 3 ? (
                 <Question
-                  title={<>What's your budget for <strong>content and marketing?</strong></>}
+                  title={<>Roughly what does your business <strong>bring in per year?</strong></>}
                 >
-                  {FUNNEL_BUDGETS.map(option => (
+                  {FUNNEL_REVENUES.map(option => (
                     <Choice
                       key={option.value}
                       label={option.label}
-                      onClick={() => choose("budget", option.value)}
-                      selected={answers.budget === option.value}
+                      onClick={() => choose("revenue", option.value)}
+                      selected={answers.revenue === option.value}
                     />
                   ))}
                 </Question>

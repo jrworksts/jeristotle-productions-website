@@ -1,6 +1,6 @@
 // Ad funnel (/start): a short, one-question-per-screen application modeled on
 // the Acquisition.com roadmap flow. It captures who they are, what business
-// they run, when they want to act and their budget, then routes qualified
+// they run, when they want to act and their annual revenue, then routes qualified
 // leads straight to the booking calendar.
 
 export const FUNNEL_TIMELINES = [
@@ -10,11 +10,12 @@ export const FUNNEL_TIMELINES = [
   { value: "Just exploring", label: "Just exploring for now" },
 ] as const;
 
-export const FUNNEL_BUDGETS = [
-  { value: "Under $1,500", label: "Under $1,500" },
-  { value: "$1,500-$3,500", label: "$1,500 to $3,500" },
-  { value: "$3,500-$7,500", label: "$3,500 to $7,500" },
-  { value: "$7,500+", label: "$7,500 or more" },
+export const FUNNEL_REVENUES = [
+  { value: "Under $100K", label: "Under $100K" },
+  { value: "$100K-$250K", label: "$100K to $250K" },
+  { value: "$250K-$500K", label: "$250K to $500K" },
+  { value: "$500K-$1M", label: "$500K to $1M" },
+  { value: "$1M+", label: "$1M or more" },
 ] as const;
 
 // Who goes straight to the calendar. Everyone else still gets saved and
@@ -24,10 +25,13 @@ export const CALENDAR_TIMELINES: readonly string[] = [
   "Within 30 days",
   "1-3 months",
 ];
-export const CALENDAR_BUDGETS: readonly string[] = [
-  "$1,500-$3,500",
-  "$3,500-$7,500",
-  "$7,500+",
+// Annual revenue cutoff for the calendar: $100K+ (set Nov 30, 2026).
+// To tighten to $250K+, remove "$100K-$250K" from this list.
+export const CALENDAR_REVENUES: readonly string[] = [
+  "$100K-$250K",
+  "$250K-$500K",
+  "$500K-$1M",
+  "$1M+",
 ];
 
 export type FunnelAnswers = {
@@ -36,7 +40,7 @@ export type FunnelAnswers = {
   businessName: string;
   businessType: string;
   timeline: string;
-  budget: string;
+  revenue: string;
   email: string;
   phone: string;
   website: string; // honeypot, must stay empty
@@ -48,16 +52,16 @@ export const emptyFunnelAnswers: FunnelAnswers = {
   businessName: "",
   businessType: "",
   timeline: "",
-  budget: "",
+  revenue: "",
   email: "",
   phone: "",
   website: "",
 };
 
-export function isQualifiedLead(answers: Pick<FunnelAnswers, "timeline" | "budget">) {
+export function isQualifiedLead(answers: Pick<FunnelAnswers, "timeline" | "revenue">) {
   return (
     CALENDAR_TIMELINES.includes(answers.timeline) &&
-    CALENDAR_BUDGETS.includes(answers.budget)
+    CALENDAR_REVENUES.includes(answers.revenue)
   );
 }
 
@@ -94,12 +98,12 @@ export function buildFunnelInquiry(answers: FunnelAnswers, source: FunnelSource 
     phone: answers.phone.trim() || undefined,
     projectType: "Ad funnel application",
     promotionGoal: answers.businessType.trim().slice(0, 140) || "Not provided",
-    investment: answers.budget,
+    investment: `Annual revenue: ${answers.revenue}`,
     timeline: answers.timeline,
     goals: [
       `Business: ${answers.businessName.trim()} (${answers.businessType.trim()})`,
       `Wants to start: ${answers.timeline}`,
-      `Budget: ${answers.budget}`,
+      `Annual revenue: ${answers.revenue}`,
       `Routed to: ${qualified ? "booking calendar (qualified)" : "follow-up list (not booked)"}`,
     ].join("\n"),
     discoverySource,
