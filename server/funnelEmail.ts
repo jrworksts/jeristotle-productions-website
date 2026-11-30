@@ -37,11 +37,11 @@ function submittedAtCentral(date = new Date()): string {
 
 export function buildFunnelLeadEmail(lead: FunnelLead, submittedAt = new Date()) {
   const when = submittedAtCentral(submittedAt);
-  const status = lead.qualified ? "Qualified" : "Follow up";
+  const status = lead.qualified ? "Qualified" : "Unqualified";
   const subject = `New ad lead (${status}): ${lead.businessName}, ${lead.fullName}`;
   const statusLine = lead.qualified
     ? "They were sent straight to your booking calendar."
-    : "Below the calendar cutoff, so they were not booked. Reach out personally.";
+    : "Below the calendar cutoff, so they were not sent to your calendar.";
   const badgeStyle = lead.qualified
     ? "background:#e7f4e4;color:#1e5a16;border:1px solid #b9dcb2;"
     : "background:#fbf1de;color:#7a4d00;border:1px solid #efd3a0;";

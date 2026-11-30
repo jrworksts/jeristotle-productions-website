@@ -110,6 +110,9 @@ export type FunnelLead = {
   revenue: string;
   revenueLabel: string;
   source: string;
+  utmSource?: string;
+  utmCampaign?: string;
+  utmContent?: string;
   qualified: boolean;
 };
 
@@ -132,6 +135,9 @@ export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
     source: sourceParts.length
       ? `Ad funnel (${sourceParts.join(" / ")})`
       : "Ad funnel (jeristotleproductions.com/start)",
+    utmSource: input.utmSource?.trim() || undefined,
+    utmCampaign: input.utmCampaign?.trim() || undefined,
+    utmContent: input.utmContent?.trim() || undefined,
     qualified: isQualifiedLead(input),
   };
 }
@@ -149,7 +155,33 @@ export function funnelLeadRecord(lead: FunnelLead) {
     timeline: lead.timelineLabel.slice(0, 100),
     goals: lead.qualified
       ? "Ad funnel lead. Qualified and sent to the booking calendar."
-      : "Ad funnel lead. Below the calendar cutoff; follow up personally.",
+      : "Ad funnel lead. Unqualified (below the calendar cutoff); not booked.",
     discoverySource: lead.source.slice(0, 160),
+  };
+}
+
+// Payload posted to the GoHighLevel inbound webhook for every lead.
+// Flat keys so they are easy to map in a GHL workflow ("Inbound Webhook" trigger).
+export function ghlLeadPayload(lead: FunnelLead, submittedAt = new Date()) {
+  const [firstName, ...rest] = lead.fullName.split(" ");
+  return {
+    first_name: firstName || lead.firstName,
+    last_name: rest.join(" "),
+    full_name: lead.fullName,
+    email: lead.email,
+    phone: lead.phone,
+    company_name: lead.businessName,
+    business_type: lead.businessType,
+    annual_revenue: lead.revenueLabel,
+    wants_to_start: lead.timelineLabel,
+    lead_status: lead.qualified ? "Qualified" : "Unqualified",
+    qualified: lead.qualified,
+    source: lead.source,
+    utm_source: lead.utmSource || "",
+    utm_campaign: lead.utmCampaign || "",
+    utm_content: lead.utmContent || "",
+    funnel: "jeristotleproductions.com/start",
+    tags: ["ad funnel", lead.qualified ? "qualified" : "unqualified"],
+    submitted_at: submittedAt.toISOString(),
   };
 }
