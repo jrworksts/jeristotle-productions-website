@@ -4,10 +4,9 @@ import { continueToConsultationCalendar } from "@shared/consultation";
 import {
   FUNNEL_REVENUES,
   FUNNEL_TIMELINES,
-  buildFunnelInquiry,
   emptyFunnelAnswers,
-  isQualifiedLead,
   readFunnelSource,
+  toFunnelSubmission,
   type FunnelAnswers,
 } from "@shared/funnel";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
@@ -57,9 +56,9 @@ export default function Start() {
     robots.content = "noindex";
   }, []);
 
-  const submit = trpc.inquiries.submit.useMutation({
-    onSuccess: () => {
-      const qualified = isQualifiedLead(answers);
+  const submit = trpc.funnel.submit.useMutation({
+    onSuccess: result => {
+      const qualified = result.qualified;
       trackPixel("Lead", { content_name: "Ad funnel", qualified });
       setDone(qualified ? "qualified" : "followup");
       if (qualified) {
@@ -87,7 +86,7 @@ export default function Start() {
       next();
       return;
     }
-    submit.mutate(buildFunnelInquiry(answers, source));
+    submit.mutate(toFunnelSubmission(answers, source));
   };
 
   const canContinue = [
