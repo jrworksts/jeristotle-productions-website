@@ -7,6 +7,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import BrandRefresh2027 from "./pages/BrandRefresh2027";
 import Home from "./pages/Home";
+import Start from "./pages/Start";
 
 const ChamberGrowth = lazy(() => import("./pages/ChamberGrowth"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -26,6 +27,7 @@ function Router() {
       <Switch>
         <Route path={"/"} component={Home} />
         <Route path={"/2027-brand-refresh"} component={BrandRefresh2027} />
+        <Route path={"/start"} component={Start} />
         <Route path={"/privacy-policy"} component={PrivacyPolicy} />
         <Route path={"/chamber-growth"} component={ChamberGrowth} />
         <Route
