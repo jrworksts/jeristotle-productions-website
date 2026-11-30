@@ -81,30 +81,57 @@ export function readFunnelSource(search: string): FunnelSource {
   };
 }
 
+const labelFor = (
+  options: readonly { value: string; label: string }[],
+  value: string
+) => options.find(option => option.value === value)?.label || value;
+
 // Maps the funnel answers onto the existing inquiries.submit input, so the
-// lead is stored, emailed to Jeremy and handled like every other inquiry.
+// lead is stored and emailed to jeremy@jeristotleproductions.com like every
+// other inquiry. That email's row labels are fixed (they live in a file the
+// outreach system fingerprints), so each value here is self-describing and
+// the full application is repeated as a clean block in "goals".
 export function buildFunnelInquiry(answers: FunnelAnswers, source: FunnelSource = {}) {
   const fullName = `${answers.firstName.trim()} ${answers.lastName.trim()}`.trim();
+  const businessName = answers.businessName.trim();
+  const businessType = answers.businessType.trim();
+  const email = answers.email.trim();
+  const phone = answers.phone.trim();
   const qualified = isQualifiedLead(answers);
+  const timelineLabel = labelFor(FUNNEL_TIMELINES, answers.timeline);
+  const revenueLabel = labelFor(FUNNEL_REVENUES, answers.revenue);
   const sourceParts = [source.utmSource, source.utmCampaign, source.utmContent].filter(Boolean);
   const discoverySource = (
     sourceParts.length ? `Ad funnel (${sourceParts.join(" / ")})` : "Ad funnel (/start)"
   ).slice(0, 160);
+  const result = qualified
+    ? "QUALIFIED: sent to the booking calendar"
+    : "BELOW CUTOFF: not booked, follow up personally";
 
   return {
     fullName,
-    businessName: answers.businessName.trim(),
-    email: answers.email.trim(),
-    phone: answers.phone.trim() || undefined,
-    projectType: "Ad funnel application",
-    promotionGoal: answers.businessType.trim().slice(0, 140) || "Not provided",
-    investment: `Annual revenue: ${answers.revenue}`,
-    timeline: answers.timeline,
+    businessName,
+    email,
+    phone: phone || undefined,
+    projectType: qualified
+      ? "Ad funnel lead (qualified, sent to calendar)"
+      : "Ad funnel lead (not booked, follow up)",
+    promotionGoal: `Type of business: ${businessType}`.slice(0, 140),
+    investment: `Annual revenue: ${revenueLabel}`.slice(0, 100),
+    timeline: `Wants to start: ${timelineLabel}`.slice(0, 100),
     goals: [
-      `Business: ${answers.businessName.trim()} (${answers.businessType.trim()})`,
-      `Wants to start: ${answers.timeline}`,
-      `Annual revenue: ${answers.revenue}`,
-      `Routed to: ${qualified ? "booking calendar (qualified)" : "follow-up list (not booked)"}`,
+      "AD FUNNEL APPLICATION (jeristotleproductions.com/start)",
+      "",
+      `Result: ${result}`,
+      "",
+      `Name: ${fullName}`,
+      `Business: ${businessName}`,
+      `Type of business: ${businessType}`,
+      `Annual revenue: ${revenueLabel}`,
+      `Wants to start: ${timelineLabel}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "Not provided"}`,
+      `Source: ${discoverySource}`,
     ].join("\n"),
     discoverySource,
     website: answers.website,
