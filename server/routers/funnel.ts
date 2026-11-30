@@ -8,6 +8,7 @@ import {
 import { publicProcedure, router } from "../_core/trpc";
 import { createProjectInquiry } from "../db";
 import { sendFunnelLeadEmail } from "../funnelEmail";
+import { sendLeadToGhl } from "../ghlWebhook";
 
 const oneOf = (options: readonly { value: string }[]) =>
   z.string().refine(value => options.some(option => option.value === value));
@@ -32,13 +33,21 @@ export const funnelRouter = router({
     const lead = buildFunnelLead(input);
     const result = await createProjectInquiry(funnelLeadRecord(lead));
 
-    try {
-      const sent = await sendFunnelLeadEmail(lead);
-      if (sent.configured && sent.sent) {
-        console.log(`[Funnel] Lead email sent: ${sent.messageId}`);
-      }
-    } catch (error) {
-      console.warn("[Funnel] Lead email unavailable; lead was saved.", error);
+    // Email Jeremy and push to GoHighLevel at the same time. Either one
+    // failing never blocks the other or the visitor's next step.
+    const [email, ghl] = await Promise.allSettled([
+      sendFunnelLeadEmail(lead),
+      sendLeadToGhl(lead),
+    ]);
+    if (email.status === "fulfilled" && email.value.sent) {
+      console.log(`[Funnel] Lead email sent: ${email.value.messageId}`);
+    } else if (email.status === "rejected") {
+      console.warn("[Funnel] Lead email unavailable; lead was saved.", email.reason);
+    }
+    if (ghl.status === "fulfilled" && ghl.value.sent) {
+      console.log("[Funnel] Lead sent to GHL");
+    } else if (ghl.status === "rejected") {
+      console.warn("[Funnel] GHL webhook unavailable; lead was saved.", ghl.reason);
     }
 
     return { success: true, qualified: lead.qualified, inquiryId: result.id } as const;
