@@ -23,6 +23,12 @@ const optionalUrl = z.string().trim().url().max(500).nullable().optional();
  * Public for the existing no-login Growth Hub. Sending controls are fixed to
  * this campaign and schedule future work, never an immediate manual send.
  */
+const creditUnionUnsubscribeProcedure = publicProcedure
+  .input(z.object({ token: z.string().regex(/^[a-f0-9]{48}$/i) }))
+  .mutation(async ({ input }) => ({
+    success: await unsubscribeCreditUnionByToken(input.token),
+  }));
+
 export const creditUnionRouter = router({
   workspace: publicProcedure.query(() => getCreditUnionWorkspace()),
   operations: publicProcedure.query(() => getCreditUnionOperations()),
@@ -110,9 +116,10 @@ export const creditUnionRouter = router({
    * Token opt-out is a mutation. The parent-owned confirmation page must invoke
    * it only after an explicit user click—not automatically on GET/render.
    */
-  unsubscribe: publicProcedure
-    .input(z.object({ token: z.string().regex(/^[a-f0-9]{48}$/i) }))
-    .mutation(async ({ input }) => ({
-      success: await unsubscribeCreditUnionByToken(input.token),
-    })),
+  unsubscribe: creditUnionUnsubscribeProcedure,
+});
+
+/** Public-facing subset: only the email opt-out used by /credit-union-unsubscribe. */
+export const creditUnionPublicRouter = router({
+  unsubscribe: creditUnionUnsubscribeProcedure,
 });

@@ -5,16 +5,8 @@ import { publicProcedure, router } from "./_core/trpc";
 import { notifyOwner } from "./_core/notification";
 import { createProjectInquiry } from "./db";
 import { sendInquiryEmail } from "./inquiryEmail";
-import { chamberRouter } from "./routers/chamber";
-import { creditUnionRouter } from "./routers/creditUnion";
-import { brandVideoRouter } from "./routers/brandVideo";
-import { trainingRouter } from "./routers/training";
-import { growthRouter } from "./routers/growth";
-import { outreachAlertsRouter } from "./routers/outreachAlerts";
+import { creditUnionPublicRouter } from "./routers/creditUnion";
 import { z } from "zod";
-import { hustleRouter } from "./routers/hustle";
-import { sectorRouter } from "./routers/sectors";
-import { outreachRepairsRouter } from "./routers/outreachRepairs";
 import { funnelRouter } from "./routers/funnel";
 
 const inquiryInput = z.object({
@@ -87,15 +79,10 @@ export const appRouter = router({
     }),
   }),
   funnel: funnelRouter,
-  chamber: chamberRouter,
-  creditUnion: creditUnionRouter,
-  brandVideo: brandVideoRouter,
-  training: trainingRouter,
-  growth: growthRouter,
-  outreachAlerts: outreachAlertsRouter,
-  hustle: hustleRouter,
-  sectors: sectorRouter,
-  outreachRepairs: outreachRepairsRouter,
+  // Outreach workspace endpoints (chamber, brandVideo, training, growth,
+  // outreachAlerts, hustle, sectors, outreachRepairs) were removed from the
+  // public site on 2026-11-30. Only the credit-union email opt-out remains.
+  creditUnion: creditUnionPublicRouter,
 });
 
 export type AppRouter = typeof appRouter;
