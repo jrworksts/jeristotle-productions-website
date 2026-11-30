@@ -86,54 +86,70 @@ const labelFor = (
   value: string
 ) => options.find(option => option.value === value)?.label || value;
 
-// Maps the funnel answers onto the existing inquiries.submit input, so the
-// lead is stored and emailed to jeremy@jeristotleproductions.com like every
-// other inquiry. That email's row labels are fixed (they live in a file the
-// outreach system fingerprints), so each value here is self-describing and
-// the full application is repeated as a clean block in "goals".
-export function buildFunnelInquiry(answers: FunnelAnswers, source: FunnelSource = {}) {
-  const fullName = `${answers.firstName.trim()} ${answers.lastName.trim()}`.trim();
-  const businessName = answers.businessName.trim();
-  const businessType = answers.businessType.trim();
-  const email = answers.email.trim();
-  const phone = answers.phone.trim();
-  const qualified = isQualifiedLead(answers);
-  const timelineLabel = labelFor(FUNNEL_TIMELINES, answers.timeline);
-  const revenueLabel = labelFor(FUNNEL_REVENUES, answers.revenue);
-  const sourceParts = [source.utmSource, source.utmCampaign, source.utmContent].filter(Boolean);
-  const discoverySource = (
-    sourceParts.length ? `Ad funnel (${sourceParts.join(" / ")})` : "Ad funnel (/start)"
-  ).slice(0, 160);
-  const result = qualified
-    ? "QUALIFIED: sent to the booking calendar"
-    : "BELOW CUTOFF: not booked, follow up personally";
+// What the browser sends to funnel.submit.
+export type FunnelSubmission = Omit<FunnelAnswers, "website"> &
+  FunnelSource & { website?: string };
 
+export function toFunnelSubmission(
+  answers: FunnelAnswers,
+  source: FunnelSource = {}
+): FunnelSubmission {
+  return { ...answers, ...source };
+}
+
+// Normalized lead, built on the server, used for the email and the record.
+export type FunnelLead = {
+  firstName: string;
+  fullName: string;
+  businessName: string;
+  businessType: string;
+  email: string;
+  phone: string;
+  timeline: string;
+  timelineLabel: string;
+  revenue: string;
+  revenueLabel: string;
+  source: string;
+  qualified: boolean;
+};
+
+export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
+  const firstName = input.firstName.trim();
+  const sourceParts = [input.utmSource, input.utmCampaign, input.utmContent]
+    .map(part => part?.trim())
+    .filter(Boolean);
   return {
-    fullName,
-    businessName,
-    email,
-    phone: phone || undefined,
-    projectType: qualified
-      ? "Ad funnel lead (qualified, sent to calendar)"
-      : "Ad funnel lead (not booked, follow up)",
-    promotionGoal: `Type of business: ${businessType}`.slice(0, 140),
-    investment: `Annual revenue: ${revenueLabel}`.slice(0, 100),
-    timeline: `Wants to start: ${timelineLabel}`.slice(0, 100),
-    goals: [
-      "AD FUNNEL APPLICATION (jeristotleproductions.com/start)",
-      "",
-      `Result: ${result}`,
-      "",
-      `Name: ${fullName}`,
-      `Business: ${businessName}`,
-      `Type of business: ${businessType}`,
-      `Annual revenue: ${revenueLabel}`,
-      `Wants to start: ${timelineLabel}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "Not provided"}`,
-      `Source: ${discoverySource}`,
-    ].join("\n"),
-    discoverySource,
-    website: answers.website,
+    firstName,
+    fullName: `${firstName} ${input.lastName.trim()}`.trim(),
+    businessName: input.businessName.trim(),
+    businessType: input.businessType.trim(),
+    email: input.email.trim(),
+    phone: input.phone.trim(),
+    timeline: input.timeline,
+    timelineLabel: labelFor(FUNNEL_TIMELINES, input.timeline),
+    revenue: input.revenue,
+    revenueLabel: labelFor(FUNNEL_REVENUES, input.revenue),
+    source: sourceParts.length
+      ? `Ad funnel (${sourceParts.join(" / ")})`
+      : "Ad funnel (jeristotleproductions.com/start)",
+    qualified: isQualifiedLead(input),
+  };
+}
+
+// Shape stored in the existing projectInquiries table.
+export function funnelLeadRecord(lead: FunnelLead) {
+  return {
+    fullName: lead.fullName,
+    businessName: lead.businessName,
+    email: lead.email,
+    phone: lead.phone || undefined,
+    projectType: "Ad funnel (/start)",
+    promotionGoal: lead.businessType.slice(0, 140),
+    investment: `Annual revenue: ${lead.revenueLabel}`.slice(0, 100),
+    timeline: lead.timelineLabel.slice(0, 100),
+    goals: lead.qualified
+      ? "Ad funnel lead. Qualified and sent to the booking calendar."
+      : "Ad funnel lead. Below the calendar cutoff; follow up personally.",
+    discoverySource: lead.source.slice(0, 160),
   };
 }

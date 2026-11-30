@@ -15,6 +15,7 @@ import { z } from "zod";
 import { hustleRouter } from "./routers/hustle";
 import { sectorRouter } from "./routers/sectors";
 import { outreachRepairsRouter } from "./routers/outreachRepairs";
+import { funnelRouter } from "./routers/funnel";
 
 const inquiryInput = z.object({
   fullName: z.string().trim().min(2).max(120),
@@ -85,6 +86,7 @@ export const appRouter = router({
       return { success: true, inquiryId: result.id } as const;
     }),
   }),
+  funnel: funnelRouter,
   chamber: chamberRouter,
   creditUnion: creditUnionRouter,
   brandVideo: brandVideoRouter,
