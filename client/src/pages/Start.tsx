@@ -19,6 +19,11 @@ import { toast } from "sonner";
 
 const heroImage = "/manus-storage/production-set_a38f8baf.jpg";
 const STEPS = 5;
+const PROOF = [
+  { stat: "ADDY Gold", label: "2024 award-winning video team" },
+  { stat: "3.5M+", label: "Views generated" },
+  { stat: "Corpus Christi", label: "Local Texas team" },
+];
 
 type PixelWindow = Window & { fbq?: (...args: unknown[]) => void };
 function trackPixel(event: string, params?: Record<string, unknown>) {
@@ -295,10 +300,20 @@ export default function Start() {
           )}
         </section>
 
-        <ul className="mx-auto mt-10 grid max-w-xl gap-3 text-sm text-white/60 sm:grid-cols-3 sm:text-center">
-          <li>2024 ADDY Gold winning video team</li>
-          <li>1.5M+ views for Full Send BBQ</li>
-          <li>Based in Corpus Christi, TX</li>
+        <ul className="mx-auto mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
+          {PROOF.map(item => (
+            <li
+              className="flex flex-col items-center justify-center rounded-xl border border-[#ffb627]/25 bg-gradient-to-b from-[#ffb627]/[0.09] to-transparent px-4 py-6 text-center"
+              key={item.label}
+            >
+              <span className="font-display text-[1.7rem] font-black uppercase leading-none tracking-tight text-[#ffb627]">
+                {item.stat}
+              </span>
+              <span className="mt-2 text-[13px] leading-snug text-white/65">
+                {item.label}
+              </span>
+            </li>
+          ))}
         </ul>
         <p className="mx-auto mt-8 max-w-xl text-center text-[11px] leading-5 text-white/30">
           Results shown reflect past projects and are not a guarantee of future
