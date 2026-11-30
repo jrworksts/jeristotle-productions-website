@@ -97,10 +97,19 @@ export default function Start() {
     <div className="min-h-screen bg-[#050505] text-white">
       <header className="border-b border-white/10">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-center gap-3 px-5">
-          <img alt="" className="h-9 w-9 object-contain" src={logo} />
-          <span className="text-[11px] font-bold uppercase tracking-[0.38em] text-white/80">
-            Jeristotle Productions
-          </span>
+          <img
+            alt="Jeristotle Productions mark"
+            className="h-10 w-10 object-contain"
+            src={logo}
+          />
+          <div className="leading-none">
+            <span className="block text-[13px] font-black uppercase tracking-[0.16em]">
+              Jeristotle
+            </span>
+            <span className="mt-1 block text-[8px] font-bold uppercase tracking-[0.42em] text-[#ffb627]">
+              Productions
+            </span>
+          </div>
         </div>
       </header>
 
