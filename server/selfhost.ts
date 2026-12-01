@@ -2,6 +2,7 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
+import { ghlPipelineEventHandler } from "./ghlPipelineEvents";
 import { chamberOutreachUnsubscribeHandler } from "./outreachUnsubscribe";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
@@ -20,6 +21,8 @@ app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "jeristotle-productions" });
 });
+
+app.post("/api/ghl/pipeline-event", ghlPipelineEventHandler);
 
 app.get("/unsubscribe/:token", chamberOutreachUnsubscribeHandler);
 app.post("/unsubscribe/:token", chamberOutreachUnsubscribeHandler);
