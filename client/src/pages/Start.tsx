@@ -12,6 +12,12 @@ import {
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import {
+  newMetaEventId,
+  readMetaBrowserIds,
+  trackCustom,
+  trackStandard,
+} from "@/lib/metaPixel";
 
 // Ad funnel landing page: one question per screen, Hormozi roadmap style.
 // No site navigation on purpose. Ads point here with UTM tags.
@@ -24,11 +30,6 @@ const PROOF = [
   { stat: "Corpus Christi", label: "Local Texas team" },
 ];
 
-type PixelWindow = Window & { fbq?: (...args: unknown[]) => void };
-function trackPixel(event: string, params?: Record<string, unknown>) {
-  // No-op until the Meta Pixel is installed on the site.
-  (window as PixelWindow).fbq?.("track", event, params);
-}
 
 const inputClass =
   "w-full rounded-md border border-white/15 bg-white/[0.06] px-4 py-4 text-base text-white outline-none transition-colors placeholder:uppercase placeholder:tracking-[0.12em] placeholder:text-white/35 focus:border-[#ffb627]";
@@ -57,9 +58,13 @@ export default function Start() {
   }, []);
 
   const submit = trpc.funnel.submit.useMutation({
-    onSuccess: result => {
+    onSuccess: (result, variables) => {
       const qualified = result.qualified;
-      trackPixel("Lead", { content_name: "Ad funnel", qualified });
+      // Same event IDs the server sent to the Conversions API (deduplication).
+      const eventId = variables.metaEventId ?? newMetaEventId();
+      const params = { content_name: "Ad funnel /start", lead_status: qualified ? "qualified" : "unqualified" };
+      trackStandard("Lead", params, eventId);
+      if (qualified) trackCustom("QualifiedLead", params, `${eventId}-q`);
       setDone(qualified ? "qualified" : "followup");
       if (qualified) {
         window.setTimeout(() => continueToConsultationCalendar(), 1800);
@@ -86,7 +91,12 @@ export default function Start() {
       next();
       return;
     }
-    submit.mutate(toFunnelSubmission(answers, source));
+    submit.mutate({
+      ...toFunnelSubmission(answers, source),
+      metaEventId: newMetaEventId(),
+      eventSourceUrl: window.location.href.slice(0, 500),
+      ...readMetaBrowserIds(),
+    });
   };
 
   const canContinue = [

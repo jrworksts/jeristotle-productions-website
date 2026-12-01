@@ -37,6 +37,7 @@ const sections = [
     title: "Cookies, analytics, and embedded videos",
     paragraphs: [
       "Authentication features use cookies and browser storage to maintain secure sessions and account state. The site includes Umami analytics to understand website use. A privacy-focused analytics tool does not mean that all hosting, authentication, or third-party services are free of cookies or technical data processing.",
+      "The site uses the Meta Pixel and Meta Conversions API to measure and improve our Facebook and Instagram advertising. The Pixel sets cookies and sends Meta information such as the pages you visit and actions like submitting a form. When you submit an inquiry, we may also send Meta a hashed (encoded) copy of your email, phone number and name so Meta can match the inquiry to ads you saw; Meta processes this under its own privacy policy. You can manage ad preferences in your Facebook or Instagram settings and limit cookies in your browser.",
       "Our video previews load images from YouTube servers. The embedded video player loads when you choose to play a video and uses YouTube's privacy-enhanced domain. YouTube and Google may still receive technical information when an image or player loads and may process additional information during playback under their own policies. Privacy-enhanced mode does not make viewing anonymous or eliminate every third-party data transfer.",
       "The website also loads fonts from Google Fonts. Your browser connects to that provider to retrieve font files. You can control cookies and browser storage through your browser settings, although restricting them may affect sign-in or other features.",
     ],
@@ -154,7 +155,7 @@ export default function PrivacyPolicy() {
             explore working with our Corpus Christi content and marketing team.
           </p>
           <p className="mt-6 text-xs text-white/60">
-            Last updated: November 4, 2026
+            Last updated: November 30, 2026
           </p>
         </div>
         <div className="grid gap-10 pt-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">

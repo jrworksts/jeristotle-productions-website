@@ -9,6 +9,7 @@ import { publicProcedure, router } from "../_core/trpc";
 import { createProjectInquiry } from "../db";
 import { sendFunnelLeadEmail } from "../funnelEmail";
 import { sendLeadToGhl } from "../ghlWebhook";
+import { sendMetaLeadEvents } from "../metaCapi";
 
 const oneOf = (options: readonly { value: string }[]) =>
   z.string().refine(value => options.some(option => option.value === value));
@@ -26,18 +27,31 @@ const funnelInput = z.object({
   utmCampaign: z.string().trim().max(50).optional(),
   utmContent: z.string().trim().max(50).optional(),
   website: z.string().max(0).optional(), // honeypot
+  // Meta Pixel / Conversions API matching (all optional)
+  metaEventId: z.string().trim().max(80).optional(),
+  eventSourceUrl: z.string().trim().max(500).optional(),
+  fbp: z.string().trim().max(200).optional(),
+  fbc: z.string().trim().max(500).optional(),
 });
 
 export const funnelRouter = router({
-  submit: publicProcedure.input(funnelInput).mutation(async ({ input }) => {
+  submit: publicProcedure.input(funnelInput).mutation(async ({ input, ctx }) => {
     const lead = buildFunnelLead(input);
     const result = await createProjectInquiry(funnelLeadRecord(lead));
 
-    // Email Jeremy and push to GoHighLevel at the same time. Either one
-    // failing never blocks the other or the visitor's next step.
-    const [email, ghl] = await Promise.allSettled([
+    // Email Jeremy, push to GoHighLevel and report to Meta at the same time.
+    // One failing never blocks the others or the visitor's next step.
+    const [email, ghl, meta] = await Promise.allSettled([
       sendFunnelLeadEmail(lead),
       sendLeadToGhl(lead),
+      sendMetaLeadEvents(lead, {
+        eventId: input.metaEventId,
+        eventSourceUrl: input.eventSourceUrl,
+        clientIp: ctx.req.ip,
+        userAgent: ctx.req.get("user-agent") ?? undefined,
+        fbp: input.fbp,
+        fbc: input.fbc,
+      }),
     ]);
     if (email.status === "fulfilled" && email.value.sent) {
       console.log(`[Funnel] Lead email sent: ${email.value.messageId}`);
@@ -48,6 +62,12 @@ export const funnelRouter = router({
       console.log("[Funnel] Lead sent to GHL");
     } else if (ghl.status === "rejected") {
       console.warn("[Funnel] GHL webhook unavailable; lead was saved.", ghl.reason);
+    }
+
+    if (meta.status === "fulfilled" && meta.value.sent) {
+      console.log(`[Funnel] Lead sent to Meta CAPI: ${meta.value.response}`);
+    } else if (meta.status === "rejected") {
+      console.warn("[Funnel] Meta CAPI unavailable; lead was saved.", meta.reason);
     }
 
     return { success: true, qualified: lead.qualified, inquiryId: result.id } as const;
