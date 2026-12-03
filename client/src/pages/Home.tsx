@@ -311,9 +311,6 @@ export default function Home() {
                   </em>
                 </span>
               </h1>
-              <p className="mt-7 font-serif text-2xl italic tracking-[-0.02em] text-[#ffb627] sm:text-3xl">
-                Small business doesn't have to look small.
-              </p>
               <div className="mt-9 flex max-w-3xl flex-col gap-7 border-l border-[#ffb627]/60 pl-5 sm:mt-12 sm:flex-row sm:items-end sm:justify-between sm:pl-7">
                 <p className="max-w-xl text-base leading-7 text-white/68 sm:text-lg">
                   We help small businesses tell their story online through
@@ -357,6 +354,15 @@ export default function Home() {
           >
             <ArrowDownRight size={24} />
           </a>
+        </section>
+
+        <section
+          aria-label="Our promise"
+          className="bg-[#ffb627] px-6 py-12 text-center text-[#080808] sm:py-16"
+        >
+          <p className="mx-auto max-w-5xl font-serif text-4xl italic leading-tight tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+            Small business doesn't have to look small.
+          </p>
         </section>
 
         <section
@@ -972,9 +978,6 @@ export default function Home() {
                 Movie-level{" "}
                 <span className="text-[#ffb627]">content production</span> for
                 small businesses.
-              </p>
-              <p className="mt-4 font-serif text-xl italic text-[#ffb627]">
-                Small business doesn't have to look small.
               </p>
             </div>
             <a
