@@ -23,6 +23,7 @@ const funnelInput = z.object({
   revenue: oneOf(FUNNEL_REVENUES),
   email: z.string().trim().email().max(320),
   phone: z.string().trim().min(7).max(40),
+  smsConsent: z.enum(["yes", ""]).optional().default(""),
   utmSource: z.string().trim().max(50).optional(),
   utmCampaign: z.string().trim().max(50).optional(),
   utmContent: z.string().trim().max(50).optional(),

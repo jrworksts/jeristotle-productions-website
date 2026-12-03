@@ -5,6 +5,7 @@ import {
   FUNNEL_REVENUES,
   FUNNEL_TIMELINES,
   emptyFunnelAnswers,
+  SMS_CONSENT_TEXT,
   readFunnelSource,
   toFunnelSubmission,
   type FunnelAnswers,
@@ -269,12 +270,21 @@ export default function Start() {
                     type="tel"
                     value={answers.phone}
                   />
+                  <label className="flex cursor-pointer items-start gap-3 text-left text-xs leading-5 text-white/60">
+                    <input
+                      checked={answers.smsConsent === "yes"}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#ffb627]"
+                      onChange={event => update("smsConsent", event.target.checked ? "yes" : "")}
+                      type="checkbox"
+                    />
+                    <span>{SMS_CONSENT_TEXT}</span>
+                  </label>
                   <p className="text-xs leading-5 text-white/40">
                     We use your details to respond to this request. See our{" "}
                     <a className="underline" href="/privacy-policy">
                       Privacy Policy
                     </a>
-                    . Giving a phone number does not sign you up for promotional texts.
+                    . We only text you if you tick the box above.
                   </p>
                 </Question>
               ) : null}

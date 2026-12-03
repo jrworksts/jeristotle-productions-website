@@ -43,8 +43,14 @@ export type FunnelAnswers = {
   revenue: string;
   email: string;
   phone: string;
+  smsConsent: string; // "yes" only when the visitor ticked the optional text-message box
   website: string; // honeypot, must stay empty
 };
+
+// Shown next to the optional (unticked by default) text-message checkbox on
+// /start. Keep it in sync with the A2P 10DLC campaign's opt-in description.
+export const SMS_CONSENT_TEXT =
+  "Yes, text me about my request and booking my free consultation. Up to 6 msgs per request. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
 
 export const emptyFunnelAnswers: FunnelAnswers = {
   firstName: "",
@@ -55,6 +61,7 @@ export const emptyFunnelAnswers: FunnelAnswers = {
   revenue: "",
   email: "",
   phone: "",
+  smsConsent: "",
   website: "",
 };
 
@@ -114,6 +121,7 @@ export type FunnelLead = {
   utmCampaign?: string;
   utmContent?: string;
   qualified: boolean;
+  smsConsent: boolean;
 };
 
 export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
@@ -139,6 +147,7 @@ export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
     utmCampaign: input.utmCampaign?.trim() || undefined,
     utmContent: input.utmContent?.trim() || undefined,
     qualified: isQualifiedLead(input),
+    smsConsent: input.smsConsent === "yes",
   };
 }
 
@@ -181,7 +190,14 @@ export function ghlLeadPayload(lead: FunnelLead, submittedAt = new Date()) {
     utm_campaign: lead.utmCampaign || "",
     utm_content: lead.utmContent || "",
     funnel: "jeristotleproductions.com/start",
-    tags: ["ad funnel", lead.qualified ? "qualified" : "unqualified"],
+    sms_consent: lead.smsConsent ? "Yes" : "No",
+    sms_consent_text: lead.smsConsent ? SMS_CONSENT_TEXT : "",
+    sms_consent_at: lead.smsConsent ? submittedAt.toISOString() : "",
+    tags: [
+      "ad funnel",
+      lead.qualified ? "qualified" : "unqualified",
+      ...(lead.smsConsent ? ["sms opt-in"] : []),
+    ],
     submitted_at: submittedAt.toISOString(),
   };
 }
