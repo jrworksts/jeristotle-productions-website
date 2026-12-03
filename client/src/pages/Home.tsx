@@ -360,7 +360,7 @@ export default function Home() {
           aria-label="Our promise"
           className="bg-[#ffb627] px-6 py-12 text-center text-[#080808] sm:py-16"
         >
-          <p className="mx-auto max-w-5xl font-serif text-4xl italic leading-tight tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+          <p className="slogan-band-text mx-auto font-serif italic leading-tight tracking-[-0.02em]">
             Small business doesn't have to look small.
           </p>
         </section>

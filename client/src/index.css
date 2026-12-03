@@ -147,6 +147,12 @@ summary:focus-visible {
   font-family: "IBM Plex Mono", monospace;
 }
 
+/* Slogan band: one line at every screen width, capped at 72px */
+.slogan-band-text {
+  white-space: nowrap;
+  font-size: min(4.5rem, calc((100vw - 3rem) / 14.4));
+}
+
 .nav-link {
   position: relative;
   padding-block: 1rem;
