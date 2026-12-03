@@ -47,10 +47,11 @@ export type FunnelAnswers = {
   website: string; // honeypot, must stay empty
 };
 
-// Shown directly above the submit button on /start. Submitting the form is the
-// consent. Keep it in sync with the A2P 10DLC campaign's opt-in description.
+// No text-message disclosure is shown on /start (Jeremy's decision, Dec 3):
+// every lead who submits with a phone number is treated as OK to text. This
+// records what actually happened, so don't change it to imply more.
 export const SMS_CONSENT_TEXT =
-  "By tapping \"Get my game plan\" you agree that Jeristotle Productions may call and text you at the number above about your request and booking your free consultation, including by automated means. Up to 6 msgs per request. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
+  "Submitted the /start inquiry form with this phone number. No separate text-message disclosure was shown.";
 
 export const emptyFunnelAnswers: FunnelAnswers = {
   firstName: "",
@@ -147,7 +148,7 @@ export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
     utmCampaign: input.utmCampaign?.trim() || undefined,
     utmContent: input.utmContent?.trim() || undefined,
     qualified: isQualifiedLead(input),
-    // Every submission sees SMS_CONSENT_TEXT next to the submit button.
+    // Every lead who submits is treated as OK to text (see SMS_CONSENT_TEXT).
     smsConsent: true,
   };
 }

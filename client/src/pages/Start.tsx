@@ -5,7 +5,6 @@ import {
   FUNNEL_REVENUES,
   FUNNEL_TIMELINES,
   emptyFunnelAnswers,
-  SMS_CONSENT_TEXT,
   readFunnelSource,
   toFunnelSubmission,
   type FunnelAnswers,
@@ -270,7 +269,6 @@ export default function Start() {
                     type="tel"
                     value={answers.phone}
                   />
-                  <p className="text-left text-xs leading-5 text-white/60">{SMS_CONSENT_TEXT}</p>
                   <p className="text-xs leading-5 text-white/40">
                     We use your details to respond to this request. See our{" "}
                     <a className="underline" href="/privacy-policy">

@@ -75,7 +75,7 @@ export function buildFunnelLeadEmail(lead: FunnelLead, submittedAt = new Date())
             row("Name", lead.fullName) +
               row("Email", lead.email, `<a href="mailto:${esc(lead.email)}" style="color:#111111;text-decoration:none;">${esc(lead.email)}</a>`) +
               row("Phone", lead.phone, lead.phone ? `<a href="tel:${esc(phoneDigits)}" style="color:#111111;text-decoration:none;">${esc(lead.phone)}</a>` : undefined) +
-              row("Texts OK", lead.smsConsent ? "Yes (agreed on submit)" : "No")
+              row("Texts OK", lead.smsConsent ? "Yes (submitted the form)" : "No")
           )}
           ${section(
             "Business",
