@@ -8,6 +8,7 @@
 // logged: each deal is identified by a short one-way hash.
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
+import { pipelineEventName, sendMetaPipelineEvent, type PipelineContact } from "./metaCapi";
 
 type Payload = Record<string, unknown>;
 
@@ -68,6 +69,22 @@ export function summarizePipelineEvent(body: unknown) {
   };
 }
 
+// Contact details for the Meta CRM event. Never logged.
+export function pipelineContact(body: unknown): PipelineContact {
+  const root = asRecord(body);
+  const contact = asRecord(root.contact);
+  const custom = asRecord(root.customData);
+  const opportunity = asRecord(root.opportunity);
+  const sources = [custom, contact, root];
+  return {
+    email: pick(sources, ["email", "contact_email"]),
+    phone: pick(sources, ["phone", "contact_phone"]),
+    firstName: pick(sources, ["first_name", "firstName"]),
+    lastName: pick(sources, ["last_name", "lastName"]),
+    dealKey: pick([custom, opportunity, root], ["opportunity_id", "opportunityId", "id", "contact_id", "contactId"]),
+  };
+}
+
 export function ghlPipelineEventHandler(req: Request, res: Response) {
   const secret = process.env.GHL_PIPELINE_WEBHOOK_SECRET;
   if (!secret) {
@@ -88,4 +105,17 @@ export function ghlPipelineEventHandler(req: Request, res: Response) {
     console.log(`[Pipeline] unrecognized payload keys: ${event.keys.join(",")}`);
   }
   res.json({ ok: true });
+
+  const metaEvent = event.pipeline && !/ad leads/i.test(event.pipeline)
+    ? null
+    : pipelineEventName(event.stage, event.status);
+  if (metaEvent) {
+    sendMetaPipelineEvent(metaEvent, pipelineContact(req.body), event.value)
+      .then(result =>
+        console.log(
+          `[Pipeline] Meta ${metaEvent} ${result.sent ? "sent" : `not sent (${result.reason})`} deal=${event.deal || "none"}`
+        )
+      )
+      .catch(error => console.warn(`[Pipeline] Meta ${metaEvent} failed: ${String(error).slice(0, 200)}`));
+  }
 }
