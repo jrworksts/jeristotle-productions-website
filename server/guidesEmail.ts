@@ -34,13 +34,10 @@ function render(sub: GuideSubscriber, preheader: string, blocks: Block[], _marke
       return `<p style="margin:0 0 16px;color:#1d1d1d;font-size:16px;line-height:1.65;">${esc(b.p || "")}</p>`;
     })
     .join("\n");
-  const footer = [
-    `You're getting this because you downloaded a free guide from Jeristotle Productions.`,
-    `<a href="${esc(unsubscribeUrl(sub))}" style="color:#8b867c;">Unsubscribe</a>`,
-    address ? esc(address) : "",
-  ]
-    .filter(Boolean)
-    .join(" &middot; ");
+  const footer =
+    `You're getting this because you downloaded a free guide from Jeristotle Productions. ` +
+    `<a href="${esc(unsubscribeUrl(sub))}" style="color:#8b867c;">Unsubscribe</a>` +
+    (address ? `<br><span style="color:#b3ad9f;">${esc(address)}</span>` : "");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;background:#f4f1e9;font-family:Arial,Helvetica,sans-serif;">
 <div style="display:none;max-height:0;overflow:hidden;">${esc(preheader)}</div>
@@ -49,8 +46,8 @@ function render(sub: GuideSubscriber, preheader: string, blocks: Block[], _marke
 <tr><td style="height:6px;background:#ffb627;font-size:0;line-height:0;">&nbsp;</td></tr>
 <tr><td style="padding:22px 34px 0;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
+<td width="52" style="vertical-align:middle;width:52px;padding-right:12px;"><img src="${SITE}/brand/jeristotle-logo.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;"></td>
 <td style="vertical-align:middle;color:#8a5d00;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;">Jeristotle Productions</td>
-<td align="right" style="vertical-align:middle;"><img src="${SITE}/brand/jeristotle-logo.png" width="52" height="52" alt="Jeristotle Productions" style="display:block;width:52px;height:52px;border:0;"></td>
 </tr></table>
 <div style="height:1px;background:#ece7dc;margin-top:16px;"></div>
 </td></tr>
@@ -58,9 +55,8 @@ function render(sub: GuideSubscriber, preheader: string, blocks: Block[], _marke
 ${htmlBlocks}
 <p style="margin:26px 0 0;color:#1d1d1d;font-size:16px;line-height:1.5;"><em>${esc(SLOGAN)}</em></p>
 <p style="margin:22px 0 0;color:#111111;font-size:20px;font-weight:800;line-height:1.3;">Jeremy &ldquo;Jeristotle&rdquo; Wells</p>
-<p style="margin:2px 0 0;color:#5b574f;font-size:14px;line-height:1.5;">Jeristotle Productions</p>
 </td></tr>
-<tr><td style="padding:18px 34px 26px;color:#8b867c;font-size:12px;line-height:1.6;border-top:1px solid #ece7dc;">${footer}</td></tr>
+<tr><td align="center" style="padding:18px 34px 26px;color:#8b867c;font-size:12px;line-height:1.7;text-align:center;border-top:1px solid #ece7dc;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
   const text = [
     ...blocks.map(b =>
@@ -70,7 +66,6 @@ ${htmlBlocks}
     SLOGAN,
     "",
     'Jeremy "Jeristotle" Wells',
-    "Jeristotle Productions",
     "",
     `Unsubscribe: ${unsubscribeUrl(sub)}`,
     address || "",
