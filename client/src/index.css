@@ -258,3 +258,90 @@ details summary::-webkit-details-marker {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Free guide landing pages: 3D book mockup of the PDF cover */
+.guide-book-stage {
+  position: relative;
+  margin: 0 auto;
+  width: min(56vw, 340px);
+  aspect-ratio: 935 / 1210;
+  perspective: 1600px;
+}
+.guide-book-stage::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  background: radial-gradient(circle, rgba(255, 182, 39, 0.32) 0%, rgba(255, 182, 39, 0) 62%);
+  z-index: 0;
+}
+.guide-book {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(-24deg) rotateX(4deg);
+  transition: transform 0.6s ease;
+}
+.guide-book-stage:hover .guide-book {
+  transform: rotateY(-12deg) rotateX(2deg);
+}
+.guide-book-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px 6px 6px 2px;
+  transform: translateZ(14px);
+  box-shadow: inset 4px 0 10px rgba(0, 0, 0, 0.4);
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+}
+.guide-book-cover::after {
+  content: "";
+}
+/* spine highlight */
+.guide-book::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  transform: translateZ(14.5px);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.35) 60%, rgba(255, 255, 255, 0.06));
+  z-index: 2;
+  border-radius: 2px 0 0 2px;
+}
+/* page block on the right edge */
+.guide-book-pages {
+  position: absolute;
+  top: 1.2%;
+  bottom: 1.2%;
+  right: 0;
+  width: 28px;
+  transform: rotateY(90deg) translateZ(-14px) translateX(14px);
+  transform-origin: right center;
+  background: repeating-linear-gradient(90deg, #f4f1e9 0 2px, #d8d2c3 2px 3px);
+}
+.guide-book-back {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-14px);
+  background: #111;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 18px 26px 50px rgba(0, 0, 0, 0.7);
+}
+.guide-book-shadow {
+  position: absolute;
+  left: 8%;
+  right: -4%;
+  bottom: -7%;
+  height: 8%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 70%);
+  filter: blur(6px);
+  z-index: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-book { transition: none; }
+}

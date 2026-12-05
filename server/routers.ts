@@ -8,6 +8,7 @@ import { sendInquiryEmail } from "./inquiryEmail";
 import { creditUnionPublicRouter } from "./routers/creditUnion";
 import { z } from "zod";
 import { funnelRouter } from "./routers/funnel";
+import { guidesRouter } from "./routers/guides";
 
 const inquiryInput = z.object({
   fullName: z.string().trim().min(2).max(120),
@@ -79,6 +80,7 @@ export const appRouter = router({
     }),
   }),
   funnel: funnelRouter,
+  guides: guidesRouter,
   // Outreach workspace endpoints (chamber, brandVideo, training, growth,
   // outreachAlerts, hustle, sectors, outreachRepairs) were removed from the
   // public site on 2026-11-30. Only the credit-union email opt-out remains.

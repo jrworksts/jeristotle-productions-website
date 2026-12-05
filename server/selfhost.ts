@@ -5,6 +5,8 @@ import path from "node:path";
 import { ghlPipelineEventHandler } from "./ghlPipelineEvents";
 import { chamberOutreachUnsubscribeHandler } from "./outreachUnsubscribe";
 import { appRouter } from "./routers";
+import { guidesAdminRoutes } from "./guidesRoutes";
+import { startWelcomeScheduler } from "./guidesScheduler";
 import type { TrpcContext } from "./_core/context";
 
 const app = express();
@@ -23,6 +25,8 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.post("/api/ghl/pipeline-event", ghlPipelineEventHandler);
+
+guidesAdminRoutes(app);
 
 app.get("/unsubscribe/:token", chamberOutreachUnsubscribeHandler);
 app.post("/unsubscribe/:token", chamberOutreachUnsubscribeHandler);
@@ -59,4 +63,5 @@ app.get("*", (_req, res) => {
 
 app.listen(port, host, () => {
   console.log(`Jeristotle self-hosted service ready on ${host}:${port}`);
+  startWelcomeScheduler();
 });
