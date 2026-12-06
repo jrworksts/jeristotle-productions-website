@@ -107,25 +107,9 @@ export default function BrandRefresh2027() {
                 create a clearer path to customer conversations.
               </p>
 
-              <div className="mt-10 grid max-w-4xl border border-[#ffb627]/75 bg-black/70 backdrop-blur-sm md:grid-cols-2">
-                <div className="p-6 sm:p-8">
-                  <p className="text-sm font-bold text-white/60">Investment</p>
-                  <p className="mt-2 font-display text-7xl leading-none tracking-[-0.06em] text-[#ffb627] sm:text-8xl">
-                    {BRAND_REFRESH_OFFER.investment}
-                  </p>
-                </div>
-                <div className="border-t border-[#ffb627]/35 p-6 md:border-l md:border-t-0 sm:p-8">
-                  <p className="text-sm font-bold text-white/60">
-                    Package value
-                  </p>
-                  <p className="mt-3 text-4xl font-black text-white/50 line-through decoration-white/80 sm:text-5xl">
-                    {BRAND_REFRESH_OFFER.packageValue}
-                  </p>
-                  <p className="mt-5 w-fit bg-[#ffb627] px-4 py-2 text-[10px] font-black uppercase tracking-[0.19em] text-black">
-                    Only {BRAND_REFRESH_OFFER.spots} spots available
-                  </p>
-                </div>
-              </div>
+              <p className="mt-10 w-fit bg-[#ffb627] px-4 py-2 text-[10px] font-black uppercase tracking-[0.19em] text-black">
+                Only {BRAND_REFRESH_OFFER.spots} spots available
+              </p>
             </motion.div>
 
             <div className="hidden self-end pb-20 lg:block">
