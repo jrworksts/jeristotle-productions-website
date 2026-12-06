@@ -40,11 +40,22 @@ export const funnelRouter = router({
     const lead = buildFunnelLead(input);
     const result = await createProjectInquiry(funnelLeadRecord(lead));
 
-    // Email Jeremy, push to GoHighLevel and report to Meta at the same time.
-    // One failing never blocks the others or the visitor's next step.
-    const [email, ghl, meta] = await Promise.allSettled([
+    // GoHighLevel can be slow, so it runs in the background and never holds
+    // up the visitor. See server/ghlWebhook.ts for timeout and retry rules.
+    void sendLeadToGhl(lead)
+      .then(ghl => {
+        if (ghl.sent) {
+          console.log(`[Funnel] Lead sent to GHL${ghl.attempts > 1 ? " (after retry)" : ""}`);
+        } else if (ghl.timedOut) {
+          console.warn("[Funnel] GHL webhook slow: no reply in 30s (GHL usually still receives it; check the [Pipeline] line).");
+        }
+      })
+      .catch(error => console.warn("[Funnel] GHL webhook unavailable; lead was saved.", error));
+
+    // Email Jeremy and report to Meta at the same time.
+    // One failing never blocks the other or the visitor's next step.
+    const [email, meta] = await Promise.allSettled([
       sendFunnelLeadEmail(lead),
-      sendLeadToGhl(lead),
       sendMetaLeadEvents(lead, {
         eventId: input.metaEventId,
         eventSourceUrl: input.eventSourceUrl,
@@ -59,12 +70,6 @@ export const funnelRouter = router({
     } else if (email.status === "rejected") {
       console.warn("[Funnel] Lead email unavailable; lead was saved.", email.reason);
     }
-    if (ghl.status === "fulfilled" && ghl.value.sent) {
-      console.log("[Funnel] Lead sent to GHL");
-    } else if (ghl.status === "rejected") {
-      console.warn("[Funnel] GHL webhook unavailable; lead was saved.", ghl.reason);
-    }
-
     if (meta.status === "fulfilled" && meta.value.sent) {
       console.log(`[Funnel] Lead sent to Meta CAPI: ${meta.value.response}`);
     } else if (meta.status === "rejected") {
