@@ -22,73 +22,32 @@ import {
 // Ad funnel landing page: one question per screen, Hormozi roadmap style.
 // No site navigation on purpose. Ads point here with UTM tags.
 
+const heroImage = "/manus-storage/production-set_a38f8baf.jpg";
 const STEPS = 5;
-
-// Wording for one funnel page. /start (content offer) and /system (customer
-// acquisition system offer) share the same form, qualification, GHL webhook and
-// Meta events; only the words and proof differ.
-export type FunnelCopy = {
-  pageName: string; // Meta content_name, e.g. "Ad funnel /start"
-  documentTitle: string;
-  metaDescription: string;
-  headline: ReactNode;
-  subhead: string;
-  heroImage: string;
-  heroAlt: string;
-  proof: { stat: string; label: string }[];
-  contactTitle: ReactNode;
-  submitLabel: string;
-  qualifiedNext: string;
-};
-
-export const START_COPY: FunnelCopy = {
-  pageName: "Ad funnel /start",
-  documentTitle: "Free Game Plan | Jeristotle Productions",
-  metaDescription:
-    "Answer 5 quick questions and get a free game plan to make your business look as good online as it is in person.",
-  headline: (
-    <>
-      Get your free game plan to make your business look as good online{" "}
-      <span className="text-[#ffb627]">as it is in person.</span>
-    </>
-  ),
-  subhead:
-    "Answer 5 quick questions. If we're a fit, you'll pick a time for a free strategy call with Jeremy.",
-  heroImage: "/manus-storage/production-set_a38f8baf.jpg",
-  heroAlt: "A Jeristotle Productions film set",
-  proof: [
-    { stat: "ADDY Gold", label: "2024 award-winning video team" },
-    { stat: "3.5M+", label: "Views generated" },
-    { stat: "Corpus Christi", label: "Local Texas team" },
-  ],
-  contactTitle: (
-    <>
-      Where should we <strong>send your game plan?</strong>
-    </>
-  ),
-  submitLabel: "Get my game plan",
-  qualifiedNext: "Taking you to the calendar to pick a time for your free strategy call…",
-};
+const PROOF = [
+  { stat: "ADDY Gold", label: "2024 award-winning video team" },
+  { stat: "3.5M+", label: "Views generated" },
+  { stat: "Corpus Christi", label: "Local Texas team" },
+];
 
 
 const inputClass =
   "w-full rounded-md border border-white/15 bg-white/[0.06] px-4 py-4 text-base text-white outline-none transition-colors placeholder:uppercase placeholder:tracking-[0.12em] placeholder:text-white/35 focus:border-[#ffb627]";
 
 export default function Start() {
-  return <FunnelPage copy={START_COPY} />;
-}
-
-export function FunnelPage({ copy }: { copy: FunnelCopy }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<FunnelAnswers>({ ...emptyFunnelAnswers });
   const [done, setDone] = useState<"qualified" | "followup" | null>(null);
   const source = useMemo(() => readFunnelSource(window.location.search), []);
 
   useEffect(() => {
-    document.title = copy.documentTitle;
+    document.title = "Free Game Plan | Jeristotle Productions";
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute("content", copy.metaDescription);
+      ?.setAttribute(
+        "content",
+        "Answer 5 quick questions and get a free game plan to make your business look as good online as it is in person."
+      );
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -96,14 +55,14 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
       document.head.appendChild(robots);
     }
     robots.content = "noindex";
-  }, [copy]);
+  }, []);
 
   const submit = trpc.funnel.submit.useMutation({
     onSuccess: (result, variables) => {
       const qualified = result.qualified;
       // Same event IDs the server sent to the Conversions API (deduplication).
       const eventId = variables.metaEventId ?? newMetaEventId();
-      const params = { content_name: copy.pageName, lead_status: qualified ? "qualified" : "unqualified" };
+      const params = { content_name: "Ad funnel /start", lead_status: qualified ? "qualified" : "unqualified" };
       trackStandard("Lead", params, eventId);
       if (qualified) trackCustom("QualifiedLead", params, `${eventId}-q`);
       setDone(qualified ? "qualified" : "followup");
@@ -170,21 +129,23 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
 
       <main className="mx-auto max-w-3xl px-5 pb-16 pt-10 sm:pt-14">
         <h1 className="text-center font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">
-          {copy.headline}
+          Get your free game plan to make your business look as good online{" "}
+          <span className="text-[#ffb627]">as it is in person.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-center text-base leading-7 text-white/65">
-          {copy.subhead}
+          Answer 5 quick questions. If we're a fit, you'll pick a time for a free
+          strategy call with Jeremy.
         </p>
 
         <img
-          alt={copy.heroAlt}
+          alt="A Jeristotle Productions film set"
           className="mx-auto mt-8 aspect-[16/7] w-full max-w-2xl rounded-md object-cover"
-          src={copy.heroImage}
+          src={heroImage}
         />
 
         <section className="mx-auto mt-8 max-w-xl rounded-xl border border-[#ffb627]/40 bg-[#0b0b0b] p-6 sm:p-8">
           {done ? (
-            <Finished done={done} firstName={answers.firstName} qualifiedNext={copy.qualifiedNext} />
+            <Finished done={done} firstName={answers.firstName} />
           ) : (
             <form onSubmit={onStepSubmit}>
               <div className="mb-6 flex items-center gap-3">
@@ -288,7 +249,7 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
               ) : null}
 
               {step === 4 ? (
-                <Question title={copy.contactTitle}>
+                <Question title={<>Where should we <strong>send your game plan?</strong></>}>
                   <input
                     autoComplete="email"
                     autoFocus
@@ -330,7 +291,7 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
                     ) : step === 0 ? (
                       "Let's start"
                     ) : step === STEPS - 1 ? (
-                      copy.submitLabel
+                      "Get my game plan"
                     ) : (
                       <>
                         Next <ArrowRight size={16} />
@@ -349,7 +310,7 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
         </section>
 
         <ul className="mx-auto mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
-          {copy.proof.map(item => (
+          {PROOF.map(item => (
             <li
               className="flex flex-col items-center justify-center rounded-xl border border-[#ffb627]/25 bg-gradient-to-b from-[#ffb627]/[0.09] to-transparent px-4 py-6 text-center"
               key={item.label}
@@ -408,15 +369,7 @@ function Choice({
   );
 }
 
-function Finished({
-  done,
-  firstName,
-  qualifiedNext,
-}: {
-  done: "qualified" | "followup";
-  firstName: string;
-  qualifiedNext: string;
-}) {
+function Finished({ done, firstName }: { done: "qualified" | "followup"; firstName: string }) {
   return (
     <div className="py-4 text-center">
       <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#ffb627] text-black">
@@ -425,7 +378,9 @@ function Finished({
       {done === "qualified" ? (
         <>
           <h2 className="text-2xl font-semibold">You're a great fit, {firstName}.</h2>
-          <p className="mt-3 text-white/65">{qualifiedNext}</p>
+          <p className="mt-3 text-white/65">
+            Taking you to the calendar to pick a time for your free strategy call…
+          </p>
           <button
             className="mt-6 rounded-full bg-[#ffb627] px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em] text-black"
             onClick={() => continueToConsultationCalendar()}
