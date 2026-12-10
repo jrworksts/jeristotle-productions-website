@@ -17,8 +17,8 @@ const SYSTEM_COPY: FunnelCopy = {
   ),
   subhead:
     "Ads bring in new leads. The system texts every one within five minutes, books them on your calendar and keeps following up. It runs in the background while you work. Answer 5 quick questions, and if we're a fit, Jeremy will show you how it works. We'll set it up for you free.",
-  heroImage: "/manus-storage/system-hero_4f2a9c1e.jpg",
-  heroAlt: "New lead, text in 5 minutes, call booked",
+  heroImage: "/manus-storage/production-set_a38f8baf.jpg",
+  heroAlt: "Jeristotle Productions at work",
   proof: [
     { stat: "6,000+", label: "New leads for a local business this year" },
     { stat: "5 min", label: "To the first text, day or night" },
