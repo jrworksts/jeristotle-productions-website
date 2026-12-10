@@ -125,7 +125,15 @@
         window.addEventListener("error", function (e) {
           if (e.target && e.target !== window) {
             var url = e.target.src || e.target.href || "";
-            if (url.indexOf("umami") === -1) report("resource", "failed to load " + url, url, "");
+            if (url.indexOf("umami") === -1) {
+              // Fetch the same file again to learn why it failed (status or network error text).
+              var tag = (e.target.tagName || "").toLowerCase();
+              fetch(url, { cache: "no-store" }).then(function (r) {
+                report("resource", "failed to load " + tag + " " + url + " ; refetch status " + r.status + " " + (r.headers.get("content-type") || ""), url, "");
+              }, function (err) {
+                report("resource", "failed to load " + tag + " " + url + " ; refetch error: " + (err && err.message), url, "");
+              });
+            }
             return;
           }
           report("error", e.message, (e.filename || "") + ":" + (e.lineno || "") + ":" + (e.colno || ""), e.error && e.error.stack);
