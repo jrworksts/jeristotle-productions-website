@@ -17,7 +17,7 @@ const SYSTEM_COPY: FunnelCopy = {
     </>
   ),
   subhead:
-    "Ads bring in new leads. The system texts every one within five minutes, books them on your calendar and keeps following up. It runs in the background while you work. Answer 5 quick questions, and if we're a fit, Jeremy will show you how it works. We'll set it up for you free.",
+    "Answer 5 quick questions, and if we're a fit, Jeremy will show you how it works. We'll set it up for you free.",
   heroImage: "/manus-storage/hero-corpus-christi_07dd5f33.jpg",
   heroAlt: "Jeristotle Productions filming on the Corpus Christi waterfront",
   flowImage: "/manus-storage/system-hero_4f2a9c1e.jpg",
