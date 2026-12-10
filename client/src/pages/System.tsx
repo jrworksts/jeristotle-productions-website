@@ -5,6 +5,7 @@ import { FunnelPage, type FunnelCopy } from "./Start";
 // Pricing stays off this page on purpose (it is covered on the call).
 
 const SYSTEM_COPY: FunnelCopy = {
+  page: "system",
   pageName: "Ad funnel /system",
   documentTitle: "Free Customer Acquisition System Demo | Jeristotle Productions",
   metaDescription:

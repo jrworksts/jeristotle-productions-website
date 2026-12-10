@@ -8,6 +8,7 @@ import {
   readFunnelSource,
   toFunnelSubmission,
   type FunnelAnswers,
+  type FunnelPage,
 } from "@shared/funnel";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
@@ -28,6 +29,7 @@ const STEPS = 5;
 // acquisition system offer) share the same form, qualification, GHL webhook and
 // Meta events; only the words and proof differ.
 export type FunnelCopy = {
+  page: FunnelPage;
   pageName: string; // Meta content_name, e.g. "Ad funnel /start"
   documentTitle: string;
   metaDescription: string;
@@ -42,6 +44,7 @@ export type FunnelCopy = {
 };
 
 export const START_COPY: FunnelCopy = {
+  page: "start",
   pageName: "Ad funnel /start",
   documentTitle: "Free Game Plan | Jeristotle Productions",
   metaDescription:
@@ -133,7 +136,7 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
       return;
     }
     submit.mutate({
-      ...toFunnelSubmission(answers, source),
+      ...toFunnelSubmission(answers, source, copy.page),
       metaEventId: newMetaEventId(),
       eventSourceUrl: window.location.href.slice(0, 500),
       ...readMetaBrowserIds(),
