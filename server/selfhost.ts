@@ -87,6 +87,13 @@ app.use("/assets", (_req, res) => {
   res.status(404).type("text/plain").send("Not found");
 });
 
+// A missing file (anything with an extension, like an image) answers 404.
+// Sending the HTML page in its place let phones cache a page as an "image",
+// which then failed to show even after the real file was published.
+app.get(/\.[a-z0-9]{2,5}$/i, (_req, res) => {
+  res.status(404).type("text/plain").send("Not found");
+});
+
 app.get("*", (_req, res) => {
   res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
   res.sendFile(path.join(staticRoot, "index.html"));
