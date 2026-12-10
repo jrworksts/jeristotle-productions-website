@@ -9,6 +9,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import BrandRefresh2027 from "./pages/BrandRefresh2027";
 import Home from "./pages/Home";
 import Start from "./pages/Start";
+import System from "./pages/System";
 
 const GuidePage = lazy(() => import("./pages/Guide"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -39,6 +40,7 @@ function Router() {
         <Route path={"/"} component={Home} />
         <Route path={"/2027-brand-refresh"} component={BrandRefresh2027} />
         <Route path={"/start"} component={Start} />
+        <Route path={"/system"} component={System} />
         <Route path={"/guides/:slug"} component={GuidePage} />
         <Route path={"/privacy-policy"} component={PrivacyPolicy} />
         <Route path={"/terms"} component={TermsOfService} />
