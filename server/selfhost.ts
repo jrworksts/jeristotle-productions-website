@@ -24,6 +24,25 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "jeristotle-productions" });
 });
 
+// Phones that fail to show the site report the error here so it shows up in the
+// Render logs (the only way to see errors that happen on a real visitor's phone).
+app.post("/api/client-error", (req, res) => {
+  const b = (req.body ?? {}) as Record<string, unknown>;
+  const s = (v: unknown, n: number) => String(v ?? "").slice(0, n);
+  console.warn(
+    "[client-error]",
+    JSON.stringify({
+      kind: s(b.kind, 40),
+      url: s(b.url, 300),
+      message: s(b.message, 500),
+      source: s(b.source, 300),
+      stack: s(b.stack, 1500),
+      ua: s(req.headers["user-agent"], 300),
+    })
+  );
+  res.status(204).end();
+});
+
 app.post("/api/ghl/pipeline-event", ghlPipelineEventHandler);
 
 guidesAdminRoutes(app);

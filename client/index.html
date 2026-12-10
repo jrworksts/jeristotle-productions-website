@@ -109,6 +109,40 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- If the site fails to start on a visitor's phone, report the error to
+         the server log and show a reload button instead of a black screen. -->
+    <script>
+      (function () {
+        var errors = [];
+        function report(kind, message, source, stack) {
+          errors.push(message);
+          try {
+            var body = JSON.stringify({ kind: kind, url: location.href, message: String(message), source: source || "", stack: stack || "" });
+            if (navigator.sendBeacon) navigator.sendBeacon("/api/client-error", new Blob([body], { type: "application/json" }));
+            else fetch("/api/client-error", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
+          } catch (_) {}
+        }
+        window.addEventListener("error", function (e) {
+          if (e.target && e.target !== window) {
+            var url = e.target.src || e.target.href || "";
+            if (url.indexOf("umami") === -1) report("resource", "failed to load " + url, url, "");
+            return;
+          }
+          report("error", e.message, (e.filename || "") + ":" + (e.lineno || "") + ":" + (e.colno || ""), e.error && e.error.stack);
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) {
+          var r = e.reason || {};
+          report("rejection", r.message || String(r), "", r.stack);
+        });
+        setTimeout(function () {
+          var root = document.getElementById("root");
+          if (root && root.childElementCount === 0) {
+            report("empty-root", "page still empty after 6s; errors: " + errors.join(" | "), "", "");
+            root.innerHTML = '<div style="padding:48px 24px;text-align:center;color:#fff;font-family:sans-serif"><p style="font-size:18px">Something didn\'t load.</p><button onclick="location.reload()" style="margin-top:16px;padding:12px 24px;border-radius:999px;border:0;background:#ffb627;font-weight:700">Reload</button><p style="margin-top:24px;font-size:11px;color:#888;word-break:break-word">' + errors.join(" | ").replace(/</g, "&lt;").slice(0, 300) + '</p></div>';
+          }
+        }, 6000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
     <script
       defer
