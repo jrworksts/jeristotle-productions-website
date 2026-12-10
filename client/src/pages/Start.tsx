@@ -8,6 +8,7 @@ import {
   readFunnelSource,
   toFunnelSubmission,
   type FunnelAnswers,
+  type FunnelPage,
 } from "@shared/funnel";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
@@ -22,32 +23,75 @@ import {
 // Ad funnel landing page: one question per screen, Hormozi roadmap style.
 // No site navigation on purpose. Ads point here with UTM tags.
 
-const heroImage = "/manus-storage/production-set_a38f8baf.jpg";
 const STEPS = 5;
-const PROOF = [
-  { stat: "ADDY Gold", label: "2024 award-winning video team" },
-  { stat: "3.5M+", label: "Views generated" },
-  { stat: "Corpus Christi", label: "Local Texas team" },
-];
+
+// Wording for one funnel page. /start (content offer) and /system (customer
+// acquisition system offer) share the same form, qualification, GHL webhook and
+// Meta events; only the words and proof differ.
+export type FunnelCopy = {
+  page: FunnelPage;
+  pageName: string; // Meta content_name, e.g. "Ad funnel /start"
+  documentTitle: string;
+  metaDescription: string;
+  headline: ReactNode;
+  subhead: string;
+  heroImage: string;
+  heroAlt: string;
+  proof: { stat: string; label: string }[];
+  contactTitle: ReactNode;
+  submitLabel: string;
+  qualifiedNext: string;
+};
+
+export const START_COPY: FunnelCopy = {
+  page: "start",
+  pageName: "Ad funnel /start",
+  documentTitle: "Free Game Plan | Jeristotle Productions",
+  metaDescription:
+    "Answer 5 quick questions and get a free game plan to make your business look as good online as it is in person.",
+  headline: (
+    <>
+      Get your free game plan to make your business look as good online{" "}
+      <span className="text-[#ffb627]">as it is in person.</span>
+    </>
+  ),
+  subhead:
+    "Answer 5 quick questions. If we're a fit, you'll pick a time for a free strategy call with Jeremy.",
+  heroImage: "/manus-storage/production-set_a38f8baf.jpg",
+  heroAlt: "A Jeristotle Productions film set",
+  proof: [
+    { stat: "ADDY Gold", label: "2024 award-winning video team" },
+    { stat: "3.5M+", label: "Views generated" },
+    { stat: "Corpus Christi", label: "Local Texas team" },
+  ],
+  contactTitle: (
+    <>
+      Where should we <strong>send your game plan?</strong>
+    </>
+  ),
+  submitLabel: "Get my game plan",
+  qualifiedNext: "Taking you to the calendar to pick a time for your free strategy call…",
+};
 
 
 const inputClass =
   "w-full rounded-md border border-white/15 bg-white/[0.06] px-4 py-4 text-base text-white outline-none transition-colors placeholder:uppercase placeholder:tracking-[0.12em] placeholder:text-white/35 focus:border-[#ffb627]";
 
 export default function Start() {
+  return <FunnelPage copy={START_COPY} />;
+}
+
+export function FunnelPage({ copy }: { copy: FunnelCopy }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<FunnelAnswers>({ ...emptyFunnelAnswers });
   const [done, setDone] = useState<"qualified" | "followup" | null>(null);
   const source = useMemo(() => readFunnelSource(window.location.search), []);
 
   useEffect(() => {
-    document.title = "Free Game Plan | Jeristotle Productions";
+    document.title = copy.documentTitle;
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute(
-        "content",
-        "Answer 5 quick questions and get a free game plan to make your business look as good online as it is in person."
-      );
+      ?.setAttribute("content", copy.metaDescription);
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -55,14 +99,14 @@ export default function Start() {
       document.head.appendChild(robots);
     }
     robots.content = "noindex";
-  }, []);
+  }, [copy]);
 
   const submit = trpc.funnel.submit.useMutation({
     onSuccess: (result, variables) => {
       const qualified = result.qualified;
       // Same event IDs the server sent to the Conversions API (deduplication).
       const eventId = variables.metaEventId ?? newMetaEventId();
-      const params = { content_name: "Ad funnel /start", lead_status: qualified ? "qualified" : "unqualified" };
+      const params = { content_name: copy.pageName, lead_status: qualified ? "qualified" : "unqualified" };
       trackStandard("Lead", params, eventId);
       if (qualified) trackCustom("QualifiedLead", params, `${eventId}-q`);
       setDone(qualified ? "qualified" : "followup");
@@ -92,7 +136,7 @@ export default function Start() {
       return;
     }
     submit.mutate({
-      ...toFunnelSubmission(answers, source),
+      ...toFunnelSubmission(answers, source, copy.page),
       metaEventId: newMetaEventId(),
       eventSourceUrl: window.location.href.slice(0, 500),
       ...readMetaBrowserIds(),
@@ -129,23 +173,21 @@ export default function Start() {
 
       <main className="mx-auto max-w-3xl px-5 pb-16 pt-10 sm:pt-14">
         <h1 className="text-center font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">
-          Get your free game plan to make your business look as good online{" "}
-          <span className="text-[#ffb627]">as it is in person.</span>
+          {copy.headline}
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-center text-base leading-7 text-white/65">
-          Answer 5 quick questions. If we're a fit, you'll pick a time for a free
-          strategy call with Jeremy.
+          {copy.subhead}
         </p>
 
         <img
-          alt="A Jeristotle Productions film set"
+          alt={copy.heroAlt}
           className="mx-auto mt-8 aspect-[16/7] w-full max-w-2xl rounded-md object-cover"
-          src={heroImage}
+          src={copy.heroImage}
         />
 
         <section className="mx-auto mt-8 max-w-xl rounded-xl border border-[#ffb627]/40 bg-[#0b0b0b] p-6 sm:p-8">
           {done ? (
-            <Finished done={done} firstName={answers.firstName} />
+            <Finished done={done} firstName={answers.firstName} qualifiedNext={copy.qualifiedNext} />
           ) : (
             <form onSubmit={onStepSubmit}>
               <div className="mb-6 flex items-center gap-3">
@@ -249,7 +291,7 @@ export default function Start() {
               ) : null}
 
               {step === 4 ? (
-                <Question title={<>Where should we <strong>send your game plan?</strong></>}>
+                <Question title={copy.contactTitle}>
                   <input
                     autoComplete="email"
                     autoFocus
@@ -291,7 +333,7 @@ export default function Start() {
                     ) : step === 0 ? (
                       "Let's start"
                     ) : step === STEPS - 1 ? (
-                      "Get my game plan"
+                      copy.submitLabel
                     ) : (
                       <>
                         Next <ArrowRight size={16} />
@@ -310,7 +352,7 @@ export default function Start() {
         </section>
 
         <ul className="mx-auto mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
-          {PROOF.map(item => (
+          {copy.proof.map(item => (
             <li
               className="flex flex-col items-center justify-center rounded-xl border border-[#ffb627]/25 bg-gradient-to-b from-[#ffb627]/[0.09] to-transparent px-4 py-6 text-center"
               key={item.label}
@@ -369,7 +411,15 @@ function Choice({
   );
 }
 
-function Finished({ done, firstName }: { done: "qualified" | "followup"; firstName: string }) {
+function Finished({
+  done,
+  firstName,
+  qualifiedNext,
+}: {
+  done: "qualified" | "followup";
+  firstName: string;
+  qualifiedNext: string;
+}) {
   return (
     <div className="py-4 text-center">
       <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#ffb627] text-black">
@@ -378,9 +428,7 @@ function Finished({ done, firstName }: { done: "qualified" | "followup"; firstNa
       {done === "qualified" ? (
         <>
           <h2 className="text-2xl font-semibold">You're a great fit, {firstName}.</h2>
-          <p className="mt-3 text-white/65">
-            Taking you to the calendar to pick a time for your free strategy call…
-          </p>
+          <p className="mt-3 text-white/65">{qualifiedNext}</p>
           <button
             className="mt-6 rounded-full bg-[#ffb627] px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em] text-black"
             onClick={() => continueToConsultationCalendar()}
