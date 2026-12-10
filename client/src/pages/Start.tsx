@@ -37,6 +37,9 @@ export type FunnelCopy = {
   subhead: string;
   heroImage: string;
   heroAlt: string;
+  // Optional picture shown under the form (e.g. how the system works).
+  flowImage?: string;
+  flowAlt?: string;
   proof: { stat: string; label: string }[];
   contactTitle: ReactNode;
   submitLabel: string;
@@ -350,6 +353,14 @@ export function FunnelPage({ copy }: { copy: FunnelCopy }) {
             </form>
           )}
         </section>
+
+        {copy.flowImage ? (
+          <img
+            alt={copy.flowAlt ?? ""}
+            className="mx-auto mt-10 w-full max-w-2xl rounded-md"
+            src={copy.flowImage}
+          />
+        ) : null}
 
         <ul className="mx-auto mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
           {copy.proof.map(item => (
