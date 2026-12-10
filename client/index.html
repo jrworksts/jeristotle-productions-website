@@ -80,6 +80,32 @@
       document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1162359793429001');
     </script>
+    <!-- Right after a site update, a phone that kept an older copy of this page
+         can ask for code files that no longer exist, which leaves a blank page.
+         If one of our /assets/ files fails to load, reload once to get the
+         current version (at most once every 30 seconds, so it can never loop). -->
+    <script>
+      (function () {
+        function reloadOnce() {
+          try {
+            var last = Number(sessionStorage.getItem("jp-asset-reload") || 0);
+            if (Date.now() - last < 30000) return;
+            sessionStorage.setItem("jp-asset-reload", String(Date.now()));
+          } catch (_) {}
+          location.reload();
+        }
+        window.addEventListener("error", function (event) {
+          var el = event.target;
+          if (!el || el === window) return;
+          var url = el.src || el.href || "";
+          if (/\/assets\//.test(url)) reloadOnce();
+        }, true);
+        window.addEventListener("vite:preloadError", function (event) {
+          event.preventDefault();
+          reloadOnce();
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

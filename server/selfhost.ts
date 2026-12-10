@@ -52,12 +52,24 @@ app.use(
       res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
       if (filePath.endsWith(".html")) {
         res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        // Vite puts a content hash in every /assets/ file name, so a file never
+        // changes once published and can be cached for a year.
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       }
     },
   })
 );
 
+// A code file from an older version of the site (after an update) must answer
+// 404, not the HTML page: browsers that get HTML for a script show a blank
+// page, while a 404 lets the reload-once script in index.html recover.
+app.use("/assets", (_req, res) => {
+  res.status(404).type("text/plain").send("Not found");
+});
+
 app.get("*", (_req, res) => {
+  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
   res.sendFile(path.join(staticRoot, "index.html"));
 });
 
