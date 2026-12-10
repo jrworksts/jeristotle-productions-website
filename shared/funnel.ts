@@ -73,11 +73,6 @@ export function isQualifiedLead(answers: Pick<FunnelAnswers, "timeline" | "reven
   );
 }
 
-// Which landing page the lead came from. /system leads go to their own GHL
-// workflow (GHL_SYSTEM_WEBHOOK_URL) with demo-focused follow-up.
-export const FUNNEL_PAGES = ["start", "system"] as const;
-export type FunnelPage = (typeof FUNNEL_PAGES)[number];
-
 export type FunnelSource = {
   utmSource?: string;
   utmCampaign?: string;
@@ -101,14 +96,13 @@ const labelFor = (
 
 // What the browser sends to funnel.submit.
 export type FunnelSubmission = Omit<FunnelAnswers, "website"> &
-  FunnelSource & { website?: string; page?: FunnelPage };
+  FunnelSource & { website?: string };
 
 export function toFunnelSubmission(
   answers: FunnelAnswers,
-  source: FunnelSource = {},
-  page: FunnelPage = "start"
+  source: FunnelSource = {}
 ): FunnelSubmission {
-  return { ...answers, ...source, page };
+  return { ...answers, ...source };
 }
 
 // Normalized lead, built on the server, used for the email and the record.
@@ -129,12 +123,10 @@ export type FunnelLead = {
   utmContent?: string;
   qualified: boolean;
   smsConsent: boolean;
-  page: FunnelPage;
 };
 
 export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
   const firstName = input.firstName.trim();
-  const page: FunnelPage = input.page === "system" ? "system" : "start";
   const sourceParts = [input.utmSource, input.utmCampaign, input.utmContent]
     .map(part => part?.trim())
     .filter(Boolean);
@@ -151,14 +143,13 @@ export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
     revenueLabel: labelFor(FUNNEL_REVENUES, input.revenue),
     source: sourceParts.length
       ? `Ad funnel (${sourceParts.join(" / ")})`
-      : `Ad funnel (jeristotleproductions.com/${page})`,
+      : "Ad funnel (jeristotleproductions.com/start)",
     utmSource: input.utmSource?.trim() || undefined,
     utmCampaign: input.utmCampaign?.trim() || undefined,
     utmContent: input.utmContent?.trim() || undefined,
     qualified: isQualifiedLead(input),
     // Every lead who submits is treated as OK to text (see SMS_CONSENT_TEXT).
     smsConsent: true,
-    page,
   };
 }
 
@@ -169,7 +160,7 @@ export function funnelLeadRecord(lead: FunnelLead) {
     businessName: lead.businessName,
     email: lead.email,
     phone: lead.phone || undefined,
-    projectType: `Ad funnel (/${lead.page})`,
+    projectType: "Ad funnel (/start)",
     promotionGoal: lead.businessType.slice(0, 140),
     investment: `Annual revenue: ${lead.revenueLabel}`.slice(0, 100),
     timeline: lead.timelineLabel.slice(0, 100),
@@ -200,13 +191,12 @@ export function ghlLeadPayload(lead: FunnelLead, submittedAt = new Date()) {
     utm_source: lead.utmSource || "",
     utm_campaign: lead.utmCampaign || "",
     utm_content: lead.utmContent || "",
-    funnel: `jeristotleproductions.com/${lead.page}`,
+    funnel: "jeristotleproductions.com/start",
     sms_consent: lead.smsConsent ? "Yes" : "No",
     sms_consent_text: lead.smsConsent ? SMS_CONSENT_TEXT : "",
     sms_consent_at: lead.smsConsent ? submittedAt.toISOString() : "",
     tags: [
       "ad funnel",
-      ...(lead.page === "system" ? ["system funnel"] : []),
       lead.qualified ? "qualified" : "unqualified",
       ...(lead.smsConsent ? ["sms opt-in"] : []),
     ],

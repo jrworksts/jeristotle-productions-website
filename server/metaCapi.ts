@@ -52,7 +52,7 @@ export function buildMetaLeadEvents(
     fbc: ctx.fbc,
   };
   const custom_data = {
-    content_name: `Ad funnel /${lead.page}`,
+    content_name: "Ad funnel /start",
     lead_status: lead.qualified ? "qualified" : "unqualified",
   };
   const eventId = ctx.eventId || `${now.getTime()}-${sha256(lead.email).slice(0, 12)}`;

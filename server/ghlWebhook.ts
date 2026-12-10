@@ -1,8 +1,6 @@
-// Sends every funnel lead to GoHighLevel through an inbound webhook.
-// /start leads use GHL_FUNNEL_WEBHOOK_URL. /system leads use
-// GHL_SYSTEM_WEBHOOK_URL (their own demo follow-up workflow), falling back to
-// GHL_FUNNEL_WEBHOOK_URL if that is not set. URLs live in Render environment
-// variables (not in this public repo). If none is set, this quietly does nothing.
+// Sends every /start funnel lead to GoHighLevel through an inbound webhook.
+// The URL lives in the GHL_FUNNEL_WEBHOOK_URL environment variable on Render
+// (not in this public repo). If it is not set, this quietly does nothing.
 //
 // GHL can take 10-25 seconds to answer, so this runs in the background (the
 // visitor never waits on it) with a 30-second timeout. A timeout is NOT
@@ -38,9 +36,7 @@ export async function sendLeadToGhl(
   lead: FunnelLead,
   wait: (ms: number) => Promise<void> = ms => new Promise(resolve => setTimeout(resolve, ms))
 ): Promise<GhlResult> {
-  const url =
-    (lead.page === "system" ? process.env.GHL_SYSTEM_WEBHOOK_URL : undefined) ||
-    process.env.GHL_FUNNEL_WEBHOOK_URL;
+  const url = process.env.GHL_FUNNEL_WEBHOOK_URL;
   if (!url) return { sent: false, attempts: 0 };
   const body = JSON.stringify(ghlLeadPayload(lead));
 

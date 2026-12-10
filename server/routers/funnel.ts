@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-  FUNNEL_PAGES,
   FUNNEL_REVENUES,
   FUNNEL_TIMELINES,
   buildFunnelLead,
@@ -29,7 +28,6 @@ const funnelInput = z.object({
   utmCampaign: z.string().trim().max(50).optional(),
   utmContent: z.string().trim().max(50).optional(),
   website: z.string().max(0).optional(), // honeypot
-  page: z.enum(FUNNEL_PAGES).optional().default("start"),
   // Meta Pixel / Conversions API matching (all optional)
   metaEventId: z.string().trim().max(80).optional(),
   eventSourceUrl: z.string().trim().max(500).optional(),
