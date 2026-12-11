@@ -66,16 +66,11 @@ export const emptyFunnelAnswers: FunnelAnswers = {
   website: "",
 };
 
-// /system ($500/mo customer acquisition system, Jeremy Dec 11, 2026): any
-// revenue qualifies; only "Just exploring" is unqualified. /start keeps the
-// $100K+ revenue cutoff above.
-export function isQualifiedLead(
-  answers: Pick<FunnelAnswers, "timeline" | "revenue">,
-  page: string = "start"
-) {
-  if (!CALENDAR_TIMELINES.includes(answers.timeline)) return false;
-  if (page === "system") return true;
-  return CALENDAR_REVENUES.includes(answers.revenue);
+export function isQualifiedLead(answers: Pick<FunnelAnswers, "timeline" | "revenue">) {
+  return (
+    CALENDAR_TIMELINES.includes(answers.timeline) &&
+    CALENDAR_REVENUES.includes(answers.revenue)
+  );
 }
 
 // Which landing page the lead came from. /system leads go to their own GHL
@@ -160,7 +155,7 @@ export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
     utmSource: input.utmSource?.trim() || undefined,
     utmCampaign: input.utmCampaign?.trim() || undefined,
     utmContent: input.utmContent?.trim() || undefined,
-    qualified: isQualifiedLead(input, page),
+    qualified: isQualifiedLead(input),
     // Every lead who submits is treated as OK to text (see SMS_CONSENT_TEXT).
     smsConsent: true,
     page,
