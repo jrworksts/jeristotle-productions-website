@@ -73,9 +73,10 @@ export function isQualifiedLead(answers: Pick<FunnelAnswers, "timeline" | "reven
   );
 }
 
-// Which landing page the lead came from. /system leads go to their own GHL
-// workflow (GHL_SYSTEM_WEBHOOK_URL) with demo-focused follow-up.
-export const FUNNEL_PAGES = ["start", "system"] as const;
+// Which page the lead came from. /system and homepage leads go to the system
+// GHL workflow (GHL_SYSTEM_WEBHOOK_URL, if set) with demo-focused follow-up.
+// "home" = the form at the bottom of the homepage (jeristotleproductions.com).
+export const FUNNEL_PAGES = ["start", "system", "home"] as const;
 export type FunnelPage = (typeof FUNNEL_PAGES)[number];
 
 export type FunnelSource = {
@@ -134,7 +135,8 @@ export type FunnelLead = {
 
 export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
   const firstName = input.firstName.trim();
-  const page: FunnelPage = input.page === "system" ? "system" : "start";
+  const page: FunnelPage =
+    input.page === "system" || input.page === "home" ? input.page : "start";
   const sourceParts = [input.utmSource, input.utmCampaign, input.utmContent]
     .map(part => part?.trim())
     .filter(Boolean);
@@ -151,7 +153,9 @@ export function buildFunnelLead(input: FunnelSubmission): FunnelLead {
     revenueLabel: labelFor(FUNNEL_REVENUES, input.revenue),
     source: sourceParts.length
       ? `Ad funnel (${sourceParts.join(" / ")})`
-      : `Ad funnel (jeristotleproductions.com/${page})`,
+      : page === "home"
+        ? "Website (jeristotleproductions.com homepage)"
+        : `Ad funnel (jeristotleproductions.com/${page})`,
     utmSource: input.utmSource?.trim() || undefined,
     utmCampaign: input.utmCampaign?.trim() || undefined,
     utmContent: input.utmContent?.trim() || undefined,
@@ -169,7 +173,7 @@ export function funnelLeadRecord(lead: FunnelLead) {
     businessName: lead.businessName,
     email: lead.email,
     phone: lead.phone || undefined,
-    projectType: `Ad funnel (/${lead.page})`,
+    projectType: lead.page === "home" ? "Website homepage form" : `Ad funnel (/${lead.page})`,
     promotionGoal: lead.businessType.slice(0, 140),
     investment: `Annual revenue: ${lead.revenueLabel}`.slice(0, 100),
     timeline: lead.timelineLabel.slice(0, 100),
@@ -200,13 +204,17 @@ export function ghlLeadPayload(lead: FunnelLead, submittedAt = new Date()) {
     utm_source: lead.utmSource || "",
     utm_campaign: lead.utmCampaign || "",
     utm_content: lead.utmContent || "",
-    funnel: `jeristotleproductions.com/${lead.page}`,
+    funnel:
+      lead.page === "home"
+        ? "jeristotleproductions.com (homepage)"
+        : `jeristotleproductions.com/${lead.page}`,
     sms_consent: lead.smsConsent ? "Yes" : "No",
     sms_consent_text: lead.smsConsent ? SMS_CONSENT_TEXT : "",
     sms_consent_at: lead.smsConsent ? submittedAt.toISOString() : "",
     tags: [
       "ad funnel",
       ...(lead.page === "system" ? ["system funnel"] : []),
+      ...(lead.page === "home" ? ["homepage"] : []),
       lead.qualified ? "qualified" : "unqualified",
       ...(lead.smsConsent ? ["sms opt-in"] : []),
     ],

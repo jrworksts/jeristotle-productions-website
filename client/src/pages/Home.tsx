@@ -1,4 +1,4 @@
-import ProjectForm from "@/components/ProjectForm";
+import { FunnelForm, type FunnelCopy } from "./Start";
 import { SHOW_CONTACT_FORMS } from "@shared/siteSettings";
 import YouTubeThumbnail from "@/components/YouTubeThumbnail";
 import { JERISTOTLE_LOGO_URL as logo } from "@shared/brandAssets";
@@ -97,67 +97,84 @@ const promotionServices = [
   },
 ];
 
+// The homepage form is the same 5-question form as /system (texts, calendar,
+// GHL and Meta tracking). Leads are tagged "homepage".
+const HOME_FUNNEL_COPY: FunnelCopy = {
+  page: "home",
+  pageName: "Website homepage",
+  documentTitle: "",
+  metaDescription: "",
+  headline: null,
+  subhead: "",
+  heroImage: "",
+  heroAlt: "",
+  proof: [],
+  contactTitle: (
+    <>
+      Where should we <strong>send your demo details?</strong>
+    </>
+  ),
+  submitLabel: "Book my free demo",
+  qualifiedNext: "Taking you to the calendar to pick a time for your free demo…",
+};
+
 const process = [
   [
     "01",
     "Clarify",
-    "Define the audience, offer, business objective, and customer action the work should support.",
+    "Pin down who your best customers are, what you offer them, and what a booked customer is worth to you.",
   ],
   [
     "02",
     "Create",
-    "Build the right creative plan and produce movie-level content around the story your business needs to tell.",
+    "Produce the movie-level videos, photos, and posts that make people stop scrolling and trust you.",
   ],
   [
     "03",
     "Promote",
-    "Put the work to use through the right mix of organic, paid, partner, local, creator, event, or media channels.",
+    "Run ads and posts that put that content in front of local owners and customers who are ready to buy.",
   ],
   [
     "04",
     "Capture",
-    "Give interested people a clear next step with a website, landing page, offer, registration path, or lead form.",
+    "Send interested people to a simple page with a few quick questions, so you only talk to real buyers.",
   ],
   [
     "05",
     "Follow up",
-    "Connect CRM, email, SMS, and workflows so customer interest has a clear, timely response path.",
+    "Every new lead gets a text within 5 minutes, then reminders and follow-up until they book on your calendar.",
   ],
   [
     "06",
     "Improve",
-    "Review the content, campaign, customer response, and tracking signals to improve the next round.",
+    "Track leads, booked calls, and new customers, then keep what works and cut what does not.",
   ],
 ];
 
 const faqs = [
   [
-    "What does full-service actually mean?",
-    "It means one content-first marketing team from the first strategic conversation through the campaign learning. We can shape the concept, produce the assets, promote the release, coordinate creators, build the customer path, connect follow-up, and improve the system over time.",
+    "How does the system get us new customers?",
+    "We run ads and content that bring in new leads, then the system texts each lead within 5 minutes, follows up until they book, and puts the appointment on your calendar. Missed calls get a text back too. It works in the background while you focus on serving customers.",
+  ],
+  [
+    "Who is this a good fit for?",
+    "Local businesses that already have happy customers, with reviews or testimonials to show for it, and want a steady flow of new ones. Most of the owners we work with bring in about $100K a year or more.",
+  ],
+  [
+    "Where does the content come in?",
+    "Content is what makes people stop scrolling and trust you before they ever call. We produce movie-level videos, photos, and posts to feed your ads and social pages, so the system has something worth clicking.",
   ],
   [
     "Do you only work with Corpus Christi businesses?",
-    "Corpus Christi and the Coastal Bend are our home market and primary focus. We can also support projects with broader locations or audiences when the creative and production fit is right.",
+    "Corpus Christi and the Coastal Bend are our home market and primary focus. We can also support businesses in other locations when the fit is right.",
   ],
   [
     "Can you work with our existing marketing team?",
-    "Yes. We can lead the full engagement or plug into an existing agency, internal marketing team, or campaign strategy. Roles and approvals are clarified during pre-production.",
-  ],
-  [
-    "Can you bring influencers to our event?",
-    "Yes, when creator promotion is the right strategy. We can identify, vet, invite, brief, and coordinate relevant influencers or community creators. Participation, rates, content rights, and deliverables are confirmed individually. We never promise a specific person, audience result, or attendance number before agreements are in place.",
-  ],
-  [
-    "How do you help generate leads?",
-    "We connect strong content to a practical campaign system. That can include a clear offer, landing page or registration path, forms, tracking, paid media, CRM, email or SMS follow-up, and workflow automation. We report on measurable actions while staying honest that no agency can guarantee a specific lead volume or sales result.",
-  ],
-  [
-    "What kinds of projects are the best fit?",
-    "Commercials, social series, brand stories, launch campaigns, event productions, and recurring content systems are our core focus. We also produce documentaries, shorts, and original film projects when the creative fit is right.",
+    "Yes. We can run the whole system or plug into an existing agency or internal marketing team. Roles and approvals are agreed before anything goes live.",
   ],
   [
     "How much should we plan to invest?",
-    "Scope, crew, locations, production days, and deliverables all affect investment. Share the range you are planning in the project form; we will be direct about what is realistic and where the budget creates the most value.",
+    "The system runs on a monthly fee, and your ad spend is paid directly to Meta. Content production is priced by project. Jeremy walks through exact pricing on your demo, and there is no cost to see it.",
   ],
 ];
 
@@ -204,14 +221,14 @@ export default function Home() {
             aria-label="Primary navigation"
             className="hidden items-center gap-8 min-[1440px]:flex"
           >
+            <a className="nav-link" href="#approach">
+              How it works
+            </a>
             <a className="nav-link" href="#capabilities">
-              Content + Marketing System
+              What we do
             </a>
             <a className="nav-link" href="#work">
               Work
-            </a>
-            <a className="nav-link" href="#approach">
-              How it works
             </a>
             <a className="nav-link" href="#why-us">
               Why Jeristotle
@@ -225,7 +242,7 @@ export default function Home() {
             className="group hidden items-center gap-3 border border-[#ffb627] px-5 py-3 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ffb627] transition-colors hover:bg-[#ffb627] hover:text-black sm:flex"
             href="#project"
           >
-            Schedule a consultation
+            Get my free demo
             <ArrowUpRight
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               size={15}
@@ -253,12 +270,12 @@ export default function Home() {
               initial={{ opacity: 0, y: -8 }}
             >
               {[
-                ["Content + Marketing System", "#capabilities"],
-                ["Work", "#work"],
                 ["How it works", "#approach"],
+                ["What we do", "#capabilities"],
+                ["Work", "#work"],
                 ["Why Jeristotle", "#why-us"],
                 ["FAQ", "#faq"],
-                ["Schedule a consultation", "#project"],
+                ["Get my free demo", "#project"],
               ].map(([label, href]) => (
                 <a
                   className="flex items-center justify-between border-b border-white/10 py-4 text-sm font-bold uppercase tracking-[0.14em]"
@@ -301,28 +318,26 @@ export default function Home() {
                 Corpus Christi, Texas
               </div>
               <h1 className="max-w-[980px] font-display text-[clamp(4.4rem,10.7vw,10rem)] uppercase leading-[0.76] tracking-[-0.075em] text-white">
-                Movie-level
-                <span className="block text-[#ffb627]">content</span>
-                <span className="block text-[#ffb627]">production</span>
+                More
+                <span className="block text-[#ffb627]">customers,</span>
                 <span className="block text-[.7em]">
-                  for
+                  without
                   <em className="font-serif normal-case tracking-[-0.045em] text-white/90">
-                    {" small businesses."}
+                    {" chasing them."}
                   </em>
                 </span>
               </h1>
               <div className="mt-9 flex max-w-3xl flex-col gap-7 border-l border-[#ffb627]/60 pl-5 sm:mt-12 sm:flex-row sm:items-end sm:justify-between sm:pl-7">
                 <p className="max-w-xl text-base leading-7 text-white/68 sm:text-lg">
-                  We help small businesses tell their story online through
-                  commercials, brand stories, social content, and web
-                  development. Then create lead generation systems that grow
-                  your business on autopilot.
+                  We build the system that brings in new leads, texts them
+                  within 5 minutes, and books them on your calendar. Then we
+                  make the movie-level content that keeps it full.
                 </p>
                 <a
                   className="group flex shrink-0 items-center gap-3 text-xs font-extrabold uppercase tracking-[0.19em] text-white"
                   href="#project"
                 >
-                  Schedule a consultation
+                  Get my free demo
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ffb627] text-black transition-transform group-hover:rotate-45">
                     <ArrowUpRight size={18} />
                   </span>
@@ -332,16 +347,20 @@ export default function Home() {
 
             <div className="mt-16 grid border-y border-white/15 sm:grid-cols-3">
               {[
-                "Built around your objective",
-                "Movie-level creative",
-                "Content to customer",
-              ].map((item, index) => (
+                ["6,000+", "New leads for a local business this year"],
+                ["5 min", "To the first text, day or night"],
+                ["Movie-level", "Content that keeps the system full"],
+              ].map(([stat, label], index) => (
                 <div
-                  className={`flex items-center gap-4 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/65 ${index > 0 ? "sm:border-l sm:border-white/15 sm:px-6" : ""}`}
-                  key={item}
+                  className={`flex flex-col items-start gap-2 py-5 sm:flex-row sm:items-center sm:gap-4 ${index > 0 ? "border-t border-white/10 sm:border-l sm:border-t-0 sm:border-white/15 sm:px-6" : ""}`}
+                  key={stat}
                 >
-                  <span className="text-[#ffb627]">0{index + 1}</span>
-                  {item}
+                  <span className="shrink-0 whitespace-nowrap font-display text-2xl uppercase leading-none tracking-[-0.03em] text-[#ffb627]">
+                    {stat}
+                  </span>
+                  <span className="text-[10px] font-bold uppercase leading-4 tracking-[0.18em] text-white/65">
+                    {label}
+                  </span>
                 </div>
               ))}
             </div>
@@ -370,35 +389,75 @@ export default function Home() {
           id="intro"
         >
           <div className="container">
-            <SectionLabel>What we believe</SectionLabel>
+            <SectionLabel>The problem</SectionLabel>
             <div className="grid gap-12 lg:grid-cols-[1.35fr_.65fr] lg:gap-24">
               <h2 className="jp-section-heading font-display">
-                Great stories move people.{" "}
+                Getting attention is the easy part.{" "}
                 <span className="text-outline-dark">
-                  Random content just fills a feed.
+                  Turning it into customers is not.
                 </span>
               </h2>
               <div className="flex flex-col justify-end">
                 <p className="text-lg leading-8 text-black/65">
-                  Your audience has endless options and almost no patience.
-                  Jeristotle brings movie-level craft to business content, so
-                  your message earns attention instead of blending in.
+                  Most local marketing stops at the content or the ad. The views
+                  come in, a few people reach out, and nobody gets back to them
+                  fast enough. By the next day they have called someone else.
                 </p>
                 <p className="mt-6 text-lg leading-8 text-black/65">
-                  One content-first marketing team connects the story, creative,
-                  promotion, customer path, follow-up, and reporting so the work
-                  does not stop at delivery.
+                  We build the whole path: the content people stop for, the ads
+                  that bring them in, and the follow-up that turns them into
+                  booked customers.
                 </p>
                 <a
                   className="group mt-9 flex w-fit items-center gap-4 text-xs font-extrabold uppercase tracking-[0.2em]"
-                  href="#capabilities"
+                  href="#approach"
                 >
-                  See the content-to-customer system
+                  See how the system works
                   <ArrowRight
                     className="transition-transform group-hover:translate-x-2"
                     size={18}
                   />
                 </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24 sm:py-32" id="approach">
+          <div className="container">
+            <div className="grid gap-14 lg:grid-cols-[.7fr_1.3fr] lg:gap-24">
+              <div className="lg:sticky lg:top-32 lg:self-start">
+                <SectionLabel>How it works</SectionLabel>
+                <h2 className="jp-section-heading font-display">
+                  From story
+                  <br />
+                  to{" "}
+                  <span className="font-serif normal-case text-[#ffb627]">
+                    system.
+                  </span>
+                </h2>
+                <p className="mt-7 max-w-sm text-base leading-7 text-white/50">
+                  Six steps from the first view to a booked customer. We build
+                  and run every one of them for you.
+                </p>
+              </div>
+              <div className="border-t border-white/15">
+                {process.map(([number, title, copy]) => (
+                  <article
+                    className="group grid gap-5 border-b border-white/15 py-8 sm:grid-cols-[70px_180px_1fr] sm:items-start sm:py-10"
+                    key={number}
+                  >
+                    <span className="font-mono text-xs text-[#ffb627]">
+                      {number}
+                    </span>
+                    <h3 className="text-3xl font-bold tracking-[-0.04em] transition-colors group-hover:text-[#ffb627]">
+                      {title}
+                    </h3>
+                    <p className="max-w-lg text-sm leading-6 text-white/50 sm:ml-auto">
+                      {copy}
+                    </p>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
@@ -522,15 +581,15 @@ export default function Home() {
           <div className="container">
             <div className="mb-14 grid gap-8 border-b border-white/15 pb-12 lg:grid-cols-[1fr_.7fr] lg:items-end">
               <div>
-                <SectionLabel>Selected work</SectionLabel>
+                <SectionLabel>The content that keeps it full</SectionLabel>
                 <h2 className="jp-section-heading max-w-4xl font-display">
                   See what movie-level looks like.
                 </h2>
               </div>
               <p className="max-w-lg text-base leading-7 text-white/52 lg:ml-auto lg:pb-2">
-                Real productions for local brands, organizations, and cultural
-                moments. Press play to see the craft, then explore the objective
-                and project scope behind each piece.
+                The system brings people in. The content is why they stop
+                scrolling. Real productions for local brands and organizations,
+                press play to see the craft.
               </p>
             </div>
 
@@ -703,45 +762,6 @@ export default function Home() {
         </section>
 
 
-        <section className="py-24 sm:py-32" id="approach">
-          <div className="container">
-            <div className="grid gap-14 lg:grid-cols-[.7fr_1.3fr] lg:gap-24">
-              <div className="lg:sticky lg:top-32 lg:self-start">
-                <SectionLabel>How it works</SectionLabel>
-                <h2 className="jp-section-heading font-display">
-                  From story
-                  <br />
-                  to{" "}
-                  <span className="font-serif normal-case text-[#ffb627]">
-                    system.
-                  </span>
-                </h2>
-                <p className="mt-7 max-w-sm text-base leading-7 text-white/50">
-                  A deliberate six-stage content-to-customer system that keeps
-                  the story, customer path, and next round connected.
-                </p>
-              </div>
-              <div className="border-t border-white/15">
-                {process.map(([number, title, copy]) => (
-                  <article
-                    className="group grid gap-5 border-b border-white/15 py-8 sm:grid-cols-[70px_180px_1fr] sm:items-start sm:py-10"
-                    key={number}
-                  >
-                    <span className="font-mono text-xs text-[#ffb627]">
-                      {number}
-                    </span>
-                    <h3 className="text-3xl font-bold tracking-[-0.04em] transition-colors group-hover:text-[#ffb627]">
-                      {title}
-                    </h3>
-                    <p className="max-w-lg text-sm leading-6 text-white/50 sm:ml-auto">
-                      {copy}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
 
         <section className="container pb-24 sm:pb-32">
           <div className="relative overflow-hidden border border-white/15">
@@ -937,30 +957,26 @@ export default function Home() {
           />
           <div className="container relative z-10 grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div>
-              <SectionLabel>Schedule a consultation</SectionLabel>
+              <SectionLabel>Free demo</SectionLabel>
               <h2 className="jp-section-heading font-display">
-                Make the thing they cannot scroll past.
+                See the system before you spend a dollar.
               </h2>
               <p className="mt-8 max-w-md text-lg leading-8 text-white/55">
-                Tell us what you need to create, who needs to see it, and what
-                should happen after they do. We will help map the production,
-                promotion, customer path, and next practical step around that
-                goal.
-              </p>
-              <p className="mt-6 max-w-md border-l border-[#ffb627]/60 pl-4 text-sm leading-6 text-white/62">
-                <span className="font-bold text-[#ffb627]">
-                  Start with a complimentary 2027 content and marketing strategy
-                  session.
-                </span>{" "}
-                For deeper planning, Marketing Strategy Advisory is available as
-                a focused paid working engagement.
+                Answer 5 quick questions. If we are a fit, Jeremy will show you
+                how the system works, and we will set it up for you free.
               </p>
               <div className="mt-12 flex items-center gap-4 border-t border-white/15 pt-7 text-xs font-bold uppercase tracking-[0.18em] text-white/55">
                 <Clapperboard className="text-[#ffb627]" size={22} />
                 Corpus Christi · Coastal Bend · Beyond
               </div>
             </div>
-            {SHOW_CONTACT_FORMS && <ProjectForm />}
+            {SHOW_CONTACT_FORMS && (
+              <FunnelForm
+                autoFocusFirst={false}
+                className="w-full max-w-xl self-start"
+                copy={HOME_FUNNEL_COPY}
+              />
+            )}
           </div>
         </section>
       </main>
@@ -975,16 +991,15 @@ export default function Home() {
                 src={logo}
               />
               <p className="mt-5 max-w-md font-display text-4xl uppercase leading-[0.9] tracking-[-0.04em]">
-                Movie-level{" "}
-                <span className="text-[#ffb627]">content production</span> for
-                small businesses.
+                More <span className="text-[#ffb627]">customers,</span> without
+                chasing them.
               </p>
             </div>
             <a
               className="group flex items-center gap-4 text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffb627]"
               href="#project"
             >
-              Schedule a consultation
+              Get my free demo
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#ffb627] transition-colors group-hover:bg-[#ffb627] group-hover:text-black">
                 <Play fill="currentColor" size={15} />
               </span>

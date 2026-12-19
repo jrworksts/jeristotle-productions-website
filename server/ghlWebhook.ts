@@ -39,7 +39,9 @@ export async function sendLeadToGhl(
   wait: (ms: number) => Promise<void> = ms => new Promise(resolve => setTimeout(resolve, ms))
 ): Promise<GhlResult> {
   const url =
-    (lead.page === "system" ? process.env.GHL_SYSTEM_WEBHOOK_URL : undefined) ||
+    (lead.page === "system" || lead.page === "home"
+      ? process.env.GHL_SYSTEM_WEBHOOK_URL
+      : undefined) ||
     process.env.GHL_FUNNEL_WEBHOOK_URL;
   if (!url) return { sent: false, attempts: 0 };
   const body = JSON.stringify(ghlLeadPayload(lead));
