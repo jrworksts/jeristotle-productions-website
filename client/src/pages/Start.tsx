@@ -193,9 +193,9 @@ export function FunnelForm({
       trackStandard("Lead", params, eventId);
       if (qualified) trackCustom("QualifiedLead", params, `${eventId}-q`);
       setDone(qualified ? "qualified" : "followup");
-      if (qualified) {
-        window.setTimeout(() => continueToConsultationCalendar(), 1800);
-      }
+      // Everyone goes to the calendar (Jeremy, Dec 20). Unqualified leads are still
+      // labeled Unqualified for GHL and Meta, but they can book a call too.
+      window.setTimeout(() => continueToConsultationCalendar(), 1800);
     },
     onError: () =>
       toast.error("We couldn't send that yet. Please check your details and try again."),
@@ -469,9 +469,15 @@ function Finished({
         <>
           <h2 className="text-2xl font-semibold">Got it, {firstName}. Thank you.</h2>
           <p className="mt-3 text-white/65">
-            Jeremy will review your answers and reach out personally with the best
-            next step for where your business is right now.
+            Taking you to the calendar to pick a time for a quick 15-minute call…
           </p>
+          <button
+            className="mt-6 rounded-full bg-[#ffb627] px-6 py-3 text-sm font-extrabold uppercase tracking-[0.14em] text-black"
+            onClick={() => continueToConsultationCalendar()}
+            type="button"
+          >
+            Pick a time now
+          </button>
         </>
       )}
     </div>

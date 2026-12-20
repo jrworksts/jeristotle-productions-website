@@ -179,7 +179,7 @@ export function funnelLeadRecord(lead: FunnelLead) {
     timeline: lead.timelineLabel.slice(0, 100),
     goals: lead.qualified
       ? "Ad funnel lead. Qualified and sent to the booking calendar."
-      : "Ad funnel lead. Unqualified (below the calendar cutoff); not booked.",
+      : "Ad funnel lead. Unqualified (below the calendar cutoff); sent to the booking calendar too.",
     discoverySource: lead.source.slice(0, 160),
   };
 }
