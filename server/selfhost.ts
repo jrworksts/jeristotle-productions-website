@@ -69,8 +69,15 @@ app.use(
     setHeaders: (res, filePath) => {
       res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+      // Client preview pages (3D walkthroughs) are opened by link only: keep them
+      // out of search engines, and let browsers reuse their pictures so the
+      // building turns smoothly.
+      const isPreview = filePath.includes(`${path.sep}preview${path.sep}`);
+      if (isPreview) res.setHeader("X-Robots-Tag", "noindex, nofollow");
       if (filePath.endsWith(".html")) {
         res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      } else if (isPreview) {
+        res.setHeader("Cache-Control", "public, max-age=86400");
       } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
         // Vite puts a content hash in every /assets/ file name, so a file never
         // changes once published and can be cached for a year.

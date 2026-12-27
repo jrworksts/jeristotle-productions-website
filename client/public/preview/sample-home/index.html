@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample home preview</title>
+<meta name="claude:search" content="A private preview page for a furnished sample home: a full-screen opening image, a building you can turn with the roof on or off, a walkthrough you control by moving from room to room, a short film, a set of photos and the price of the full package. It is for viewing only until the package is bought. Similar to a virtual house tour or a new-home sales page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400&display=swap">
+<style>
+/* Sunlit oak interior: walnut ground, linen text, clay accent */
+:root{color-scheme:dark;--bg:#2b1d13;--deep:#1d130c;--ink:#fff6ea;--soft:#dcc7b0;--clay:#e08a5b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(32px,5vw,50px)}
+p{margin:0;max-width:60ch}img,video{display:block;width:100%;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--clay);color:#25130a;font:600 17px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;background:url(photos/front.jpg) 50% center/cover}
+header::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(29,19,12,.9))}
+header .wrap{position:relative;width:100%;margin-bottom:0;padding-bottom:44px;display:grid;gap:16px;justify-items:start}
+h1{font-size:clamp(40px,7vw,76px)}header p{font-size:19px}
+</style>
+<header><div class="wrap"><h1>Walk through it before it's built</h1><p>A sample home by Jeristotle Productions, built from the floor plan up. Your project gets a page like this one.</p><a class="btn" href="#building">See it</a></div></header>
+<style>
+#building{padding:84px 0;background:var(--deep)}#building .wrap,#inside .wrap,#film .wrap{display:grid;gap:18px}
+#spin{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#5d7a2f;cursor:grab;touch-action:pan-y}#spin img{position:absolute;inset:0;height:100%;object-fit:cover;pointer-events:none}
+#roof{position:absolute;left:16px;top:16px}#row{display:flex;gap:18px;align-items:center;font-size:15px}#turn{flex:1;min-height:44px;accent-color:var(--clay)}
+</style>
+<section id="building"><div class="wrap"><h2>The whole building</h2><p>Drag to turn it. Lift the roof off to see the full layout.</p>
+<div id="spin"><img id="sp" src="spin/spin0_00.jpg" alt="The sample home seen from above"><button class="btn" id="roof" aria-pressed="false">Lift the roof</button></div>
+<label id="row" for="turn">Turn<input type="range" id="turn" min="0" max="35" value="0"></label></div></section>
+<style>
+#inside{padding:84px 0}
+#stage{position:relative;margin-top:14px;height:min(78vh,760px);border-radius:20px;overflow:hidden;background:url(photos/start.jpg) center/cover;display:grid;place-items:center}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+<section id="inside"><div class="wrap"><h2>Walk through it yourself</h2><p>Drag to look around. Tap a ring on the floor to walk there, or press Play tour and let it lead.</p>
+<div id="stage"><button class="btn" id="open">Open the walkthrough</button></div></div></section>
+<style>#film{padding:84px 0;background:var(--deep)}#film video{margin-top:14px;border-radius:20px;background:#000}#photos{padding-top:84px!important}</style>
+<section id="film"><div class="wrap"><h2>The video</h2><p>The full walkthrough, from the street to the pool, ready for a website, a sales office screen or an ad.</p>
+<video id="v" src="film.mp4" poster="photos/arrive.jpg" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video></div></section>
+<style>#photos{padding:0 0 84px}#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:32px}#grid figure{margin:0;grid-column:span 2}#grid figure:nth-child(1){grid-column:1/-1}#grid figure:nth-child(1) img{aspect-ratio:21/9}#grid img{aspect-ratio:16/10;object-fit:cover;border-radius:14px}figcaption{padding-top:8px;font-size:15px;color:var(--soft)}@media(max-width:700px){#grid figure{grid-column:1/-1}}</style>
+<section id="photos"><div class="wrap"><h2>The 3D photos</h2><div id="grid"></div></div></section>
+<style>
+footer{background:var(--clay);color:#25130a;padding:76px 0}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 64px;align-items:center}
+footer .wrap>div{display:grid;gap:16px;justify-items:start}footer ul{margin:0;padding:0;list-style:none;font-size:19px;font-weight:500}footer li{padding:12px 0;border-bottom:1px solid rgba(37,19,10,.3)}
+#price{font:400 clamp(56px,9vw,96px)/1 Fraunces,Georgia,serif}footer .btn{background:#25130a;color:var(--ink)}footer :focus-visible{outline-color:#25130a}
+</style>
+<footer id="buy"><div class="wrap"><div><h2>Make it all yours</h2><p>This page is for viewing. The full package is yours to use in your own marketing.</p><ul><li>Every 3D photo in full size</li><li>The finished video</li><li>The building model you can turn</li><li>The walkthrough for your own website</li></ul></div>
+<div><span id="price">$5,000</span><a class="btn" id="pay" href="https://buy.stripe.com/28E00k9FFdmpf5L2RP87K02" target="_blank" rel="noopener">Get the full package</a><p>Secure checkout with Stripe. Jeremy emails you the files. Questions? Reply to his email.</p></div></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+$('grid').innerHTML=[['front','Front of the home'],['pool','Patio and pool'],['start','Great room'],['kitchen','Kitchen'],['bedroom','Primary bedroom'],['bath','Primary bath'],['dining','Dining']].map(([f,t])=>`<figure><img src="photos/${f}.jpg" alt="${t} of the sample home" loading="lazy" draggable="false"><figcaption>${t}</figcaption></figure>`).join('');
+const pic=(r,i)=>`spin/spin${r}_${String(i).padStart(2,'0')}.jpg`,seen={};let turn=0,roof=0;
+const load=r=>{if(seen[r])return;seen[r]=[];for(let i=0;i<36;i++){const m=new Image;m.src=pic(r,i);seen[r].push(m)}};
+const draw=()=>{const i=((Math.round(turn)%36)+36)%36;$('sp').src=pic(roof,i);$('turn').value=i};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){load(0);load(1);o.disconnect()}},{rootMargin:'400px'}).observe($('spin'));
+let from=null;$('spin').onpointerdown=e=>{if(e.target.id=='roof')return;from=[e.clientX,turn];$('spin').setPointerCapture(e.pointerId)};
+$('spin').onpointermove=e=>{if(from){turn=from[1]-(e.clientX-from[0])/$('spin').clientWidth*30;draw()}};$('spin').onpointerup=$('spin').onpointercancel=()=>from=null;
+$('turn').oninput=e=>{turn=+e.target.value;draw()};
+$('roof').onclick=()=>{roof=1-roof;$('roof').textContent=roof?'Put the roof back':'Lift the roof';$('roof').ariaPressed=!!roof;draw()};
+$('open').onclick=()=>{const f=document.createElement('iframe');f.src='walk.html';f.title='Walkthrough of the sample home';f.allow='fullscreen';$('stage').replaceChildren(f)};
+addEventListener('contextmenu',e=>e.preventDefault());
+}</script></body></html>
