@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>Sample home preview</title>
-<meta name="claude:search" content="A private preview page for a furnished sample home: a full-screen opening image, a building you can turn with the roof on or off, a walkthrough you control by moving from room to room, a short film, a set of photos and the price of the full package. It is for viewing only until the package is bought. Similar to a virtual house tour or a new-home sales page.">
+<meta name="claude:search" content="A private preview page for a furnished sample home: a full-screen opening image, a building you can turn with the roof on or off, a walkthrough you control by moving from room to room, a short film and a set of photos. Similar to a virtual house tour or a new-home sales page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400&display=swap">
 <style>
@@ -49,8 +49,8 @@ footer{background:var(--clay);color:#25130a;padding:76px 0}footer .wrap{display:
 footer .wrap>div{display:grid;gap:16px;justify-items:start}footer ul{margin:0;padding:0;list-style:none;font-size:19px;font-weight:500}footer li{padding:12px 0;border-bottom:1px solid rgba(37,19,10,.3)}
 #price{font:400 clamp(56px,9vw,96px)/1 Fraunces,Georgia,serif}footer .btn{background:#25130a;color:var(--ink)}footer :focus-visible{outline-color:#25130a}
 </style>
-<footer id="buy"><div class="wrap"><div><h2>Make it all yours</h2><p>This page is for viewing. The full package is yours to use in your own marketing.</p><ul><li>Every 3D photo in full size</li><li>The finished video</li><li>The building model you can turn</li><li>The walkthrough for your own website</li></ul></div>
-<div><span id="price">$5,000</span><a class="btn" id="pay" href="https://buy.stripe.com/28E00k9FFdmpf5L2RP87K02" target="_blank" rel="noopener">Get the full package</a><p>Secure checkout with Stripe. Jeremy emails you the files. Questions? Reply to his email.</p></div></div></footer>
+<footer id="yours"><div class="wrap"><div><h2>Want to see your project this way?</h2><p>Reply yes to Jeremy's email. We'll build it and send you a private page like this one. Looking is free.</p><p>Or write to <a href="mailto:jeremy@jeristotleproductions.com" style="color:inherit">jeremy@jeristotleproductions.com</a>.</p></div>
+<div><ul style="width:100%"><li>3D photos of your spaces</li><li>A full walkthrough video</li><li>Your building, turning on screen</li><li>A walkthrough people control themselves</li></ul></div></div></footer>
 <script>{
 const $=i=>document.getElementById(i);
 $('grid').innerHTML=[['front','Front of the home'],['pool','Patio and pool'],['start','Great room'],['kitchen','Kitchen'],['bedroom','Primary bedroom'],['bath','Primary bath'],['dining','Dining']].map(([f,t])=>`<figure><img src="photos/${f}.jpg" alt="${t} of the sample home" loading="lazy" draggable="false"><figcaption>${t}</figcaption></figure>`).join('');
