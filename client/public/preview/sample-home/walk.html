@@ -47,8 +47,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div id="hint" class="pane">Drag to look around. Tap a ring on the floor to walk there.</div>
 <nav id="bar" class="pane" aria-label="Rooms"></nav>
 <div id="load"><section><h2>Step inside</h2><b><i id="pg"></i></b><p id="lm">Opening the home</p></section></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
+<script>
+window.no3d=()=>{const l=document.getElementById('lm');document.getElementById('load').classList.remove('off');l.textContent='This device or browser cannot show the 3D walkthrough. The video on this page shows every room.'};
+{const t=document.createElement('canvas');window.has3d=!!t.getContext('webgl2');if(!has3d)no3d()}
+</script>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module" onerror="no3d()">
 import * as T from 'three';
 const $=i=>document.getElementById(i),D=Math.PI/180;
 // x,y in metres on the plan, h = heading on arrival (0 = toward the garden), n = where you can walk next
