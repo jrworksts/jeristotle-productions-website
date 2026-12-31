@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A preview page for WE CREATE, a proposed cafe, workspace and media club on the first floor of the Braswell Building. It has a floor model to turn, a floor plan, a walkthrough the visitor controls, a video, pictures of every room and the partnership offer. Dark walnut and leather look, similar to a new-building sales page or virtual tour.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="WE CREATE at the Braswell Building">
-<meta property="og:description" content="A cafe, workspace and media club for downtown Corpus Christi. Walk through it before it is built.">
+<meta property="og:description" content="A cafe, workspace and media club for downtown Corpus Christi. Watch the video and walk through it before it is built.">
 <meta property="og:image" content="https://jeristotleproductions.com/preview/we-create/photos/entry.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
@@ -24,7 +24,7 @@ a{color:inherit}
 section{padding:clamp(60px,8vw,96px) 0}.deep{background:var(--deep)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;background:url(photos/entry.jpg) 62% center/cover}
+header{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;background:url(photos/entry.jpg) 62% center/cover}
 header::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(18,16,15,.94))}
 header .wrap{position:relative;width:100%;margin-bottom:0;padding-bottom:48px;justify-items:start}
 h1{font-size:clamp(40px,7vw,80px);max-width:12ch}header p{font-size:21px;max-width:44ch}
@@ -44,7 +44,7 @@ h1{font-size:clamp(40px,7vw,80px);max-width:12ch}header p{font-size:21px;max-wid
 ol{margin:0;padding:0;list-style:none}#rooms li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid #3a352f;line-height:1.3}#rooms b{color:var(--amber)}#rooms span{color:var(--soft)}
 @media(max-width:800px){#plan .two{grid-template-columns:minmax(0,1fr)}#map b{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:13px}}
 
-#film video{margin-top:12px;border-radius:10px;background:#000;aspect-ratio:16/9}
+#film{padding-top:clamp(40px,5vw,60px)}#film video{margin-top:12px;max-width:max(320px,calc((100vh - 220px)*16/9));border-radius:10px;background:#000;aspect-ratio:16/9}
 
 #grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 16px;margin-top:14px}#grid figure{margin:0;grid-column:span 2}#grid figure:first-child{grid-column:1/-1}
 #grid img{aspect-ratio:16/10;object-fit:cover;border-radius:10px}#grid figure:first-child img{aspect-ratio:21/9}
@@ -60,23 +60,23 @@ footer{background:var(--cognac);color:#fff8ee;padding:clamp(60px,8vw,88px) 0}foo
 footer .wrap>div{display:grid;gap:18px;justify-items:start}footer li{padding:12px 0;border-bottom:1px solid rgba(255,248,238,.35);font-size:19px}footer ol{width:100%}footer .btn{background:#1b1917;color:var(--ink)}
 footer .big{font:500 24px/1.4 Jost,sans-serif;overflow-wrap:anywhere}#fine{grid-column:1/-1;font-size:15px;max-width:90ch}
 </style></head><body>
-<header><div class="wrap"><h1>WE CREATE at the Braswell Building</h1><p>A cafe, workspace and media club for downtown Corpus Christi, open to every hotel guest.</p><div class="acts"><a class="btn" href="#inside">Walk through it</a><a class="btn alt" href="proposal.pdf" download="WE CREATE - Braswell Building Proposal.pdf">Download the proposal (PDF)</a></div></div></header>
+<header><div class="wrap"><h1>WE CREATE at the Braswell Building</h1><p>A cafe, workspace and media club for downtown Corpus Christi, open to every hotel guest.</p><div class="acts"><a class="btn" id="watch" href="#film">Watch the video</a><a class="btn alt" href="proposal.pdf" download="WE CREATE - Braswell Building Proposal.pdf">Download the proposal (PDF)</a></div></div></header>
 
-<section id="building" class="deep"><div class="wrap"><h2>The whole floor</h2><p>Drag to turn it. The cafe is in front, members are behind glass, and the quiet rooms are at the back.</p>
+<!--FILM-->
+<section id="film" class="deep"><div class="wrap"><h2>The video</h2><p>One walk through the finished space, from the cafe to the classroom.</p>
+<video id="v" src="film.mp4" poster="photos/film.jpg" controls playsinline preload="metadata"></video></div></section>
+<!--/FILM-->
+
+<section id="building"><div class="wrap"><h2>The whole floor</h2><p>Drag to turn it. The cafe is in front, members are behind glass, and the quiet rooms are at the back.</p>
 <div id="spin"><img id="sp" src="spin/spin_00.jpg" alt="The WE CREATE floor seen from above, with the cafe and lounge along Mesquite Street"></div>
 <label id="row" for="turn">Turn<input type="range" id="turn" min="0" max="35" value="0"></label>
 <dl id="facts"><div><dt>square feet on the first floor</dt><dd>3,609</dd></div><div><dt>feet from the hotel</dt><dd>320</dd></div><div><dt>access for hotel guests</dt><dd>24/7</dd></div></dl></div></section>
 
-<section id="inside"><div class="wrap"><h2>Walk through it yourself</h2><p>Drag to look around. Tap a ring on the floor to walk there, or press Play tour and let it lead.</p>
+<section id="inside" class="deep"><div class="wrap"><h2>Walk through it yourself</h2><p>Drag to look around. Tap a ring on the floor to walk there, or press Play tour and let it lead.</p>
 <div id="stage"><button class="btn" id="open">Open the walkthrough</button></div></div></section>
 
-<section id="plan" class="deep"><div class="wrap"><h2>The floor plan</h2>
+<section id="plan"><div class="wrap"><h2>The floor plan</h2>
 <div class="two"><div id="map"><img src="map.jpg" alt="Floor plan from above. Mesquite Street is at the bottom." loading="lazy"><p>Mesquite Street</p></div><ol id="rooms"></ol></div></div></section>
-
-<!--FILM-->
-<section id="film"><div class="wrap"><h2>The video</h2><p>One walk through the finished space, from the cafe to the classroom.</p>
-<video id="v" src="film.mp4" poster="photos/film.jpg" controls playsinline preload="metadata"></video></div></section>
-<!--/FILM-->
 
 <section id="photos" class="deep"><div class="wrap"><h2>A day inside</h2><div id="grid"></div></div></section>
 
@@ -109,5 +109,6 @@ const near=new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){for(
 const sp=$('spin');sp.onpointerdown=e=>{from=[e.clientX,turn];sp.setPointerCapture(e.pointerId)};
 sp.onpointermove=e=>{if(from){turn=from[1]-(e.clientX-from[0])/sp.clientWidth*30;draw()}};sp.onpointerup=sp.onpointercancel=()=>from=null;
 $('turn').oninput=e=>{turn=+e.target.value;draw()};
+$('watch').onclick=()=>{$('v').play().catch(()=>{})};
 $('open').onclick=()=>{const f=document.createElement('iframe');f.src='walk.html';f.title='Walkthrough of WE CREATE';f.allow='fullscreen';$('stage').replaceChildren(f)};
 }</script></body></html>
